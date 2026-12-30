@@ -24,9 +24,9 @@ comes from the published B errors only (not from the equipartition assumption).
 | IC2574 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2017ApJ...836..185T |
 | NGC0891 | projected | — | — | — | — | — | — | — | fail_no_radial_profile | 2019A&A...632A..12S |
 | NGC2683 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2023A&A...669A...8H |
-| NGC2841 | exponential | 23 | 1.00 | 7.84 | -0.00156 [-0.00183, -0.00133] | 0.00655 [0.0051, 0.00751] | -0.000519 | -0.79 | warn_stellar_dominated | 2023A&A...669A...8H |
-| NGC2976 | tabulated | 24 | 0.79 | 9.63 | 0.0133 [-0.0298, 0.0566] | 0.0302 [-0.0166, 0.0751] | 0.00445 | 0.53 | warn_figure_read, warn_stellar_dominated | 2023A&A...669A...8H |
-| NGC3198 | exponential | 15 | 1.00 | 8.7 | -0.0797 [-0.0966, -0.0625] | 0.285 [0.156, 0.357] | -0.0266 | 0.91 | warn_stellar_dominated | 2023A&A...669A...8H |
+| NGC2841 | exponential | 25 | 1.00 | 7.89 | -0.00262 [-0.00309, -0.00223] | 0.0109 [0.00846, 0.0125] | -0.000872 | -0.89 | warn_stellar_dominated | 2023A&A...669A...8H |
+| NGC2976 | tabulated | 24 | 0.79 | 9.63 | 0.0372 [-0.0885, 0.142] | 0.0865 [-0.0519, 0.191] | 0.0124 | -0.03 | warn_figure_read, warn_stellar_dominated | 2023A&A...669A...8H |
+| NGC3198 | exponential | 23 | 1.00 | 9.05 | -0.0495 [-0.061, -0.0386] | 0.188 [0.105, 0.233] | -0.0165 | 0.63 | warn_stellar_dominated | 2023A&A...669A...8H |
 | NGC3521 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2017ApJ...836..185T |
 | NGC3877 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2023A&A...669A...8H |
 | NGC4013 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2019A&A...632A..13S |
@@ -36,15 +36,15 @@ comes from the published B errors only (not from the equipartition assumption).
 | NGC4217 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2020A&A...639A.111S |
 | NGC4217 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2023A&A...669A...8H |
 | NGC4559 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2017ApJ...836..185T |
-| NGC5033 | exponential | 12 | 0.92 | 8.7 | -0.0191 [-0.0214, -0.0153] | 0.00959 [0.00318, 0.016] | -0.00636 | 0.95 | warn_stellar_dominated | 2023A&A...669A...8H |
-| NGC5055 | tabulated | 12 | 1.00 | 10.2 | -0.0529 [-0.25, 0.148] | 0.28 [0.0872, 0.498] | -0.0176 | 0.96 | warn_figure_read, warn_stellar_dominated | 2013MNRAS.433.1675B |
-| NGC5055 | exponential | 13 | 1.00 | 12.7 | -0.174 [-0.183, -0.162] | 0.0223 [0.0142, 0.03] | -0.0579 | 0.87 | warn_stellar_dominated | 2023A&A...669A...8H |
+| NGC5033 | exponential | 12 | 0.92 | 8.7 | -0.0332 [-0.0376, -0.0267] | 0.0167 [0.00554, 0.0279] | -0.0111 | 0.70 | warn_stellar_dominated | 2023A&A...669A...8H |
+| NGC5055 | tabulated | 13 | 1.00 | 10.3 | -0.0705 [-0.327, 0.188] | 0.382 [0.118, 0.637] | -0.0235 | 0.88 | warn_figure_read, warn_stellar_dominated | 2013MNRAS.433.1675B |
+| NGC5055 | exponential | 14 | 1.00 | 13.1 | -0.168 [-0.178, -0.157] | 0.0216 [0.0137, 0.029] | -0.056 | 0.85 | warn_stellar_dominated | 2023A&A...669A...8H |
 | NGC5907 | integrated | — | — | — | — | — | — | — | fail_no_radial_profile | 2023A&A...669A...8H |
-| NGC6946 | exponential | 18 | 1.00 | 13.6 | -0.08 [-0.0802, -0.0797] | 0.0477 [0.0456, 0.0493] | -0.0267 | 0.44 | warn_stellar_dominated | 2007A&A...470..539B |
-| NGC6946 | tabulated | 22 | 1.00 | 11.7 | -0.0304 [-0.0795, 0.0293] | 0.0337 [-0.02, 0.1] | -0.0101 | 1.00 | warn_figure_read, warn_stellar_dominated | 2013MNRAS.433.1675B |
-| NGC7331 | tabulated | 13 | 1.00 | 8.32 | -0.00952 [-0.0831, 0.109] | 0.0418 [-0.0498, 0.161] | -0.00317 | 0.61 | warn_figure_read, warn_stellar_dominated | 2023A&A...669A...8H |
+| NGC6946 | exponential | 19 | 1.00 | 13.5 | -0.156 [-0.157, -0.155] | 0.0817 [0.0779, 0.0849] | -0.052 | 0.52 | warn_stellar_dominated | 2007A&A...470..539B |
+| NGC6946 | tabulated | 22 | 1.00 | 11.7 | -0.054 [-0.153, 0.052] | 0.0565 [-0.0367, 0.177] | -0.018 | 0.94 | warn_figure_read, warn_stellar_dominated | 2013MNRAS.433.1675B |
+| NGC7331 | tabulated | 17 | 1.00 | 9.13 | -0.0171 [-0.145, 0.149] | 0.0634 [-0.0885, 0.228] | -0.00569 | 0.63 | warn_figure_read, warn_stellar_dominated | 2023A&A...669A...8H |
 
 Profiles with a usable radial field: **9** of 22 listed (7 galaxies; one row per paper).
-- `pressure`: median -0.0304; negative in 8 of 9.
-- `azimuthal`: median 0.0337; negative in 0 of 9.
-- `isotropic`: median -0.0101; negative in 8 of 9.
+- `pressure`: median -0.0495; negative in 8 of 9.
+- `azimuthal`: median 0.0634; negative in 0 of 9.
+- `isotropic`: median -0.0165; negative in 8 of 9.

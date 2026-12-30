@@ -36,6 +36,7 @@ from astropy import units as u
 
 from src.config.thresholds import REQUIRED_FIELD
 from src.physics.kinematics import BaryonicGapCalculator
+from src.physics.disk_gas import disk_enclosed_gas_mass_kg
 from src.physics.required_field import (
     DENSITY_SLAB,
     DENSITY_SPHERICAL,
@@ -158,7 +159,9 @@ def evaluate_galaxy(
     r_kpc = df["radius_kpc"].to_numpy(dtype=float)
     r_m = df["radius_m"].to_numpy(dtype=float)
     gap = df["acceleration_gap"].to_numpy(dtype=float)
-    mass = enclosed_gas_mass_kg(r_m, df["gas_velocity_kms"].to_numpy(dtype=float))
+    v_gas = df["gas_velocity_kms"].to_numpy(dtype=float)
+    mass = disk_enclosed_gas_mass_kg(r_m, v_gas)
+    mass_spherical = enclosed_gas_mass_kg(r_m, v_gas)  # the original estimator, kept for comparison
     h_m = REQUIRED_FIELD.GAS_HALF_THICKNESS_KPC * _KPC_IN_M
     outer_start = int(np.searchsorted(r_kpc, REQUIRED_FIELD.OUTER_DISK_START_FRACTION * r_kpc[-1]))
 
@@ -184,7 +187,8 @@ def evaluate_galaxy(
     }
     b_req: dict[str, np.ndarray] = {}
     for key, kwargs in variants.items():
-        b_req[key] = energy_density_to_microgauss(minimum_azimuthal_energy_density(r_m, mass, gap, **kwargs))
+        b_req[key] = energy_density_to_microgauss(minimum_azimuthal_energy_density(
+            r_m, mass_spherical if key == "spherical_whole" else mass, gap, **kwargs))
         row[f"b_required_{key}_ug"] = float(b_req[key][-1])
 
     v_a = required_alfven_speed_kms(r_m, gap)

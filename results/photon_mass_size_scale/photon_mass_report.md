@@ -8,34 +8,34 @@ Field: own radio profile where it exists, otherwise 7.77 µG decaying over twice
 
 ## 1. Required ξ
 
-- Median **4.87** (p16–p84 2.29–8.92; n = 171).
-- Median error per galaxy 0.20 dex.
+- Median **3.88** (p16–p84 2.13–6.57; n = 172).
+- Median error per galaxy 0.19 dex.
 
 | Correlation length l | Photon mass at the median ξ (eV) | Below the secure limit (1e-18 eV)? |
 |---:|---:|---|
-| 1 pc | 3.1e-23 | yes |
-| 10 pc | 3.1e-24 | yes |
-| 50 pc | 6.2e-25 | yes |
+| 1 pc | 2.5e-23 | yes |
+| 10 pc | 2.5e-24 | yes |
+| 50 pc | 5.0e-25 | yes |
 
 ## 2. Does one value fit every galaxy?
 
-- χ² = 1746 for 170 degrees of freedom (p = 3.0e-259).
-- Intrinsic scatter beyond the errors: **0.26 dex**.
-- With the median ξ in every galaxy, the pull matches the gap within a factor 2 in **39%**; too weak in 28%, too strong in 33%.
-- Because λ is universal, the 95 % range of ξ (1.28–16.7) would have to come from l varying by a factor 13.1 between galaxies.
-- Radial shape, each galaxy with its own best ξ: median share 77% (p16–p84 54%–92%).
+- χ² = 1508 for 171 degrees of freedom (p = 1.7e-212).
+- Intrinsic scatter beyond the errors: **0.23 dex**.
+- With the median ξ in every galaxy, the pull matches the gap within a factor 2 in **43%**; too weak in 23%, too strong in 34%.
+- Because λ is universal, the 95 % range of ξ (1.1–11.4) would have to come from l varying by a factor 10.4 between galaxies.
+- Radial shape, each galaxy with its own best ξ: median share 88% (p16–p84 76%–97%).
 
 | Galaxies by size | Median last radius (kpc) | Median ξ | n |
 |---|---:|---:|---:|
-| small | 4.99 | 3.03 | 57 |
-| medium | 11.3 | 5.37 | 57 |
-| large | 35.4 | 6.59 | 57 |
+| small | 5.26 | 2.48 | 58 |
+| medium | 11.5 | 4.09 | 57 |
+| large | 35.4 | 5.04 | 57 |
 
 | ξ against | Spearman ρ | p |
 |---|---:|---:|
-| last radius | +0.53 | 6.7e-14 |
-| last rotation speed | +0.79 | 1.1e-37 |
-| gas fraction (outer) | -0.53 | 1.3e-13 |
+| last radius | +0.59 | 1.1e-17 |
+| last rotation speed | +0.78 | 2.6e-36 |
+| gas fraction (outer) | -0.43 | 6.2e-09 |
 
 ## 3. Vertical limit (independent of the photon mass)
 
@@ -44,8 +44,8 @@ turbulent support ρσ² (σ = 10 km/s, field scale height 5.6 kpc):
 
 | Field scale length | Median share | p16–p84 | Galaxies above 50 % | Galaxies at 100 % | n |
 |---|---:|---:|---:|---:|---:|
-| scale length used for ξ | **5.1%** | 1.4%–15.3% | 8% | 4% | 170 |
-| scale set by radius (the paper's estimate) | **4.7%** | 1.4%–15.3% | 8% | 4% | 170 |
+| scale length used for ξ | **4.9%** | 1.4%–15.3% | 8% | 3% | 172 |
+| scale set by radius (the paper's estimate) | **4.4%** | 1.4%–15.3% | 8% | 3% | 172 |
 
 It assumes isotropic tangling, as the model does. A field whose vertical stress is smaller than its
 in-plane stress by about this factor would evade it. The limit scales as σ²: counting equal cosmic-ray
@@ -65,178 +65,178 @@ and thermal support on top of turbulence raises it about threefold.
 
 | galaxy | ξ (p16–p84) | shape share | vertical limit | flags |
 |---|---:|---:|---:|---|
-| CamB | 1.02 (1.01–1.05) | 57% | 1220.4% | warn_typical_field |
-| D512-2 | 1.35 (1.16–1.87) | 95% | 29.8% | warn_typical_field |
-| D564-8 | 1.1 (1.04–1.26) | 94% | 67.6% | warn_typical_field |
-| D631-7 | 1.35 (1.16–1.77) | 57% | 12.2% | warn_typical_field |
-| DDO064 | 3.51 (2.38–6.02) | 89% | 21.1% | warn_typical_field |
-| DDO154 | 1.72 (1.36–2.46) | 56% | 17.4% | warn_typical_field |
-| DDO161 | 2.44 (1.77–4.04) | 44% | 10.9% | warn_typical_field |
-| DDO168 | 3.11 (2.2–4.97) | 90% | 16.0% | warn_typical_field |
-| DDO170 | 2.25 (1.63–3.6) | 59% | 13.0% | warn_typical_field |
-| ESO079-G014 | 11.4 (7.37–19.3) | 90% | 1.7% | warn_typical_field |
-| ESO116-G012 | 7.23 (4.84–12.1) | 78% | 3.5% | warn_typical_field |
-| ESO444-G084 | 1.38 (1.17–1.92) | 43% | 9.2% | warn_typical_field |
-| ESO563-G021 | 19.7 (12.9–32) | 66% | 0.5% | warn_typical_field |
-| F561-1 | 2.67 (1.63–6.22) | 95% | 37.8% | warn_typical_field |
-| F563-1 | 5.42 (3.65–9.59) | 87% | 3.0% | warn_typical_field |
-| F563-V1 | 1.29 (1.1–1.82) | 89% | 169.3% | warn_typical_field |
-| F563-V2 | 8.21 (4.6–16.3) | 68% | 2.9% | warn_typical_field |
-| F565-V2 | 4.62 (3.12–7.8) | 95% | 6.6% | warn_typical_field |
-| F567-2 | 2.88 (1.64–5.87) | 99% | 22.7% | warn_typical_field |
-| F568-1 | 11.2 (7.06–19.5) | 99% | 2.3% | warn_typical_field |
-| F568-3 | 6.09 (3.93–10.8) | 93% | 3.8% | warn_typical_field |
-| F568-V1 | 6.05 (4.04–10.7) | 78% | 3.1% | warn_typical_field |
-| F571-8 | 2.14 (1.58–3.38) | 81% | 1.9% | warn_typical_field |
-| F571-V1 | 3.55 (2.26–7) | 64% | 5.9% | warn_typical_field |
-| F574-1 | 5.86 (3.83–9.73) | 91% | 4.2% | warn_typical_field |
-| F574-2 | 1.63 (1.23–3.89) | 100% | 283.8% | warn_typical_field |
-| F579-V1 | 6.1 (3.76–12.4) | 97% | 3.5% | warn_typical_field |
-| F583-1 | 5.25 (3.42–8.85) | 93% | 5.7% | warn_typical_field |
-| F583-4 | 2.6 (1.85–4.21) | 86% | 11.3% | warn_typical_field |
-| IC2574 | 3.48 (2.4–5.61) | 76% | 13.9% | warn_typical_field |
-| IC4202 | 17.4 (11.5–28.1) | 72% | 1.0% | warn_typical_field |
-| KK98-251 | 1.83 (1.41–2.81) | 78% | 57.3% | warn_typical_field |
-| NGC0024 | 1.6 (1.29–2.24) | 29% | 3.3% | warn_typical_field |
-| NGC0055 | 3.28 (2.27–5.1) | 43% | 6.7% | warn_typical_field |
-| NGC0100 | 3.93 (2.64–6.64) | 81% | 5.6% | warn_typical_field |
-| NGC0247 | 5.53 (3.72–8.86) | 61% | 4.2% | warn_typical_field |
-| NGC0289 | 4.41 (3.03–7.49) | 47% | 1.4% | warn_typical_field |
-| NGC0300 | 3.98 (2.6–6.98) | 32% | 4.8% | warn_typical_field |
-| NGC0801 | 9.74 (6.36–16.2) | 72% | 1.3% | warn_typical_field |
-| NGC0891 | 15.3 (10.1–25) | 67% | 1.8% | warn_typical_field |
-| NGC1003 | 4.48 (3.03–7.45) | 34% | 3.3% | warn_typical_field |
-| NGC1090 | 9.21 (5.92–15.6) | 93% | 1.9% | warn_typical_field |
-| NGC1705 | 2.35 (1.72–3.84) | 79% | 7.1% | warn_typical_field |
-| NGC2366 | 2.94 (2.07–4.71) | 80% | 17.7% | warn_typical_field |
-| NGC2403 | 4.81 (3.21–7.77) | 51% | 2.3% | warn_typical_field |
-| NGC2683 | — (—–—) | — | 2.0% | warn_typical_field, fail_no_positive_net_gap |
-| NGC2841 | 18.9 (13.7–33.8) | 63% | 0.9% | — |
-| NGC2903 | 4.1 (2.84–6.85) | 62% | 1.4% | warn_typical_field |
-| NGC2915 | 3.34 (2.27–5.32) | 85% | 5.8% | warn_typical_field |
-| NGC2955 | 16.2 (10.3–27.2) | 67% | 1.1% | warn_typical_field |
-| NGC2976 | 8.94 (5.77–15) | 75% | 13.9% | warn_typical_field |
-| NGC2998 | 11.8 (7.73–20.4) | 80% | 1.1% | warn_typical_field |
-| NGC3109 | 2.98 (2.11–4.72) | 86% | 10.2% | warn_typical_field |
-| NGC3198 | 7.78 (5.41–14) | 79% | 4.0% | — |
-| NGC3521 | 8.85 (5.67–14.7) | 61% | 1.2% | warn_typical_field |
-| NGC3726 | — (—–—) | — | 1.7% | warn_typical_field, fail_no_positive_net_gap |
-| NGC3741 | 1.65 (1.33–2.44) | 79% | 15.0% | warn_typical_field |
-| NGC3769 | 1.4 (1.16–1.87) | 95% | 2.8% | warn_typical_field |
-| NGC3877 | 8.06 (5.17–13.3) | 87% | 4.0% | warn_typical_field |
-| NGC3893 | 8.3 (5.42–13.4) | 92% | 1.6% | warn_typical_field |
-| NGC3917 | 6.98 (4.47–11.4) | 68% | 2.7% | warn_typical_field |
-| NGC3949 | 15.9 (10.1–25.8) | 92% | 3.3% | warn_typical_field |
-| NGC3953 | 13.7 (8.92–21.9) | 86% | 1.7% | warn_typical_field |
-| NGC3972 | 8.16 (5.43–13.5) | 83% | 3.3% | warn_typical_field |
-| NGC3992 | 5.22 (3.51–8.44) | 85% | 0.8% | warn_typical_field |
-| NGC4010 | 7.95 (5.31–12.7) | 65% | 3.7% | warn_typical_field |
-| NGC4013 | 3.42 (2.34–5.45) | 22% | 1.6% | warn_typical_field |
-| NGC4051 | 10.2 (6.45–17) | 93% | 5.3% | warn_typical_field |
-| NGC4068 | 2.92 (1.95–4.86) | 96% | 46.8% | warn_typical_field |
-| NGC4085 | 6.92 (4.38–11.3) | 75% | 5.6% | warn_typical_field |
-| NGC4088 | 6.64 (4.21–10.8) | 72% | 3.8% | warn_typical_field |
-| NGC4100 | 7.21 (4.74–11.8) | 42% | 1.6% | warn_typical_field |
-| NGC4138 | 4.47 (2.97–7.3) | 92% | 2.5% | warn_typical_field |
-| NGC4157 | 6.61 (4.31–10.8) | 28% | 1.6% | warn_typical_field |
-| NGC4183 | 3.09 (2.14–4.9) | 59% | 3.6% | warn_typical_field |
-| NGC4214 | 2.58 (1.6–4.56) | 79% | 5.9% | warn_typical_field |
-| NGC4217 | 7.09 (4.58–11.5) | 61% | 2.7% | warn_typical_field |
+| CamB | 1 (1–1.02) | 38% | 1220.4% | warn_typical_field |
+| D512-2 | 1.17 (1.07–1.46) | 88% | 29.8% | warn_typical_field |
+| D564-8 | 1.05 (1.02–1.13) | 90% | 67.6% | warn_typical_field |
+| D631-7 | 1.4 (1.18–1.86) | 79% | 12.2% | warn_typical_field |
+| DDO064 | 2.91 (2.01–4.91) | 92% | 21.1% | warn_typical_field |
+| DDO154 | 1.53 (1.26–2.11) | 75% | 17.4% | warn_typical_field |
+| DDO161 | 1.93 (1.46–3.05) | 68% | 10.9% | warn_typical_field |
+| DDO168 | 2.46 (1.79–3.84) | 87% | 16.0% | warn_typical_field |
+| DDO170 | 1.8 (1.38–2.77) | 73% | 13.0% | warn_typical_field |
+| ESO079-G014 | 7.17 (4.6–12.2) | 92% | 1.7% | warn_typical_field |
+| ESO116-G012 | 4.62 (3.11–7.68) | 84% | 3.5% | warn_typical_field |
+| ESO444-G084 | 1.59 (1.27–2.35) | 60% | 9.2% | warn_typical_field |
+| ESO563-G021 | 14.3 (9.3–23) | 94% | 0.5% | warn_typical_field |
+| F561-1 | 1.72 (1.31–4.64) | 82% | 37.8% | warn_typical_field |
+| F563-1 | 6.08 (4.07–10.8) | 99% | 3.0% | warn_typical_field |
+| F563-V1 | 1.09 (1.03–1.38) | 77% | 169.3% | warn_typical_field |
+| F563-V2 | 8.3 (4.61–16.6) | 97% | 2.9% | warn_typical_field |
+| F565-V2 | 3.28 (2.27–5.45) | 97% | 6.6% | warn_typical_field |
+| F567-2 | 2.94 (1.62–6.48) | 99% | 22.7% | warn_typical_field |
+| F568-1 | 8.5 (5.34–14.8) | 97% | 2.3% | warn_typical_field |
+| F568-3 | 4.21 (2.71–7.4) | 92% | 3.8% | warn_typical_field |
+| F568-V1 | 4.01 (2.73–7.05) | 84% | 3.1% | warn_typical_field |
+| F571-8 | 1.66 (1.31–2.47) | 86% | 1.9% | warn_typical_field |
+| F571-V1 | 2.52 (1.67–4.83) | 78% | 5.9% | warn_typical_field |
+| F574-1 | 5.07 (3.32–8.42) | 99% | 4.2% | warn_typical_field |
+| F574-2 | 1.2 (1.21–3.97) | 95% | 283.8% | warn_typical_field |
+| F579-V1 | 4.7 (2.79–9.84) | 96% | 3.5% | warn_typical_field |
+| F583-1 | 6.89 (4.44–11.7) | 99% | 5.7% | warn_typical_field |
+| F583-4 | 2.25 (1.63–3.61) | 95% | 11.3% | warn_typical_field |
+| IC2574 | 3.46 (2.39–5.56) | 89% | 13.9% | warn_typical_field |
+| IC4202 | 10.6 (6.85–17) | 92% | 1.0% | warn_typical_field |
+| KK98-251 | 1.49 (1.23–2.16) | 85% | 57.3% | warn_typical_field |
+| NGC0024 | 6.23 (4.1–9.82) | 96% | 3.3% | warn_typical_field |
+| NGC0055 | 2.71 (1.92–4.15) | 68% | 6.7% | warn_typical_field |
+| NGC0100 | 3.72 (2.49–6.25) | 95% | 5.6% | warn_typical_field |
+| NGC0247 | 3.61 (2.49–5.66) | 76% | 4.2% | warn_typical_field |
+| NGC0289 | 3.66 (2.53–6.15) | 59% | 1.4% | warn_typical_field |
+| NGC0300 | 3.3 (2.17–5.74) | 81% | 4.8% | warn_typical_field |
+| NGC0801 | 9.42 (6.01–15.5) | 96% | 1.3% | warn_typical_field |
+| NGC0891 | 7.51 (4.51–12.3) | 81% | 1.8% | warn_typical_field |
+| NGC1003 | 5.24 (3.51–8.72) | 92% | 3.3% | warn_typical_field |
+| NGC1090 | 7.41 (4.71–12.6) | 97% | 1.9% | warn_typical_field |
+| NGC1705 | 2.24 (1.65–3.65) | 99% | 7.1% | warn_typical_field |
+| NGC2366 | 2.64 (1.89–4.19) | 87% | 17.7% | warn_typical_field |
+| NGC2403 | 5.3 (3.52–8.52) | 87% | 2.3% | warn_typical_field |
+| NGC2683 | 1.24 (1.11–1.54) | 36% | 2.0% | warn_typical_field |
+| NGC2841 | 15.3 (11.1–27.4) | 93% | 0.9% | — |
+| NGC2903 | 4.27 (2.89–7.19) | 87% | 1.4% | warn_typical_field |
+| NGC2915 | 2.71 (1.9–4.24) | 93% | 5.8% | warn_typical_field |
+| NGC2955 | 11.7 (6.94–20) | 86% | 1.1% | warn_typical_field |
+| NGC2976 | 5.14 (3.16–8.85) | 93% | 13.9% | warn_typical_field |
+| NGC2998 | 7.67 (5.02–13.1) | 83% | 1.1% | warn_typical_field |
+| NGC3109 | 2.46 (1.79–3.83) | 98% | 10.2% | warn_typical_field |
+| NGC3198 | 5.26 (3.68–9.42) | 92% | 4.0% | — |
+| NGC3521 | 6.01 (3.74–10.1) | 78% | 1.2% | warn_typical_field |
+| NGC3726 | 2.42 (1.7–3.78) | 82% | 1.7% | warn_typical_field |
+| NGC3741 | 1.42 (1.2–1.98) | 85% | 15.0% | warn_typical_field |
+| NGC3769 | 3.03 (1.98–4.74) | 98% | 2.8% | warn_typical_field |
+| NGC3877 | 4.09 (2.44–7) | 86% | 4.0% | warn_typical_field |
+| NGC3893 | 6.28 (4.04–10.1) | 91% | 1.6% | warn_typical_field |
+| NGC3917 | 4.43 (2.87–7.16) | 82% | 2.7% | warn_typical_field |
+| NGC3949 | 10 (5.73–16.5) | 93% | 3.3% | warn_typical_field |
+| NGC3953 | 6.82 (4.06–11.1) | 93% | 1.7% | warn_typical_field |
+| NGC3972 | 4.94 (3.3–8.1) | 91% | 3.3% | warn_typical_field |
+| NGC3992 | 5.36 (3.56–8.68) | 86% | 0.8% | warn_typical_field |
+| NGC4010 | 4.95 (3.28–7.84) | 81% | 3.7% | warn_typical_field |
+| NGC4013 | 2.59 (1.82–4.03) | 79% | 1.6% | warn_typical_field |
+| NGC4051 | 5.01 (3.01–9.18) | 90% | 5.3% | warn_typical_field |
+| NGC4068 | 2.1 (1.47–3.35) | 96% | 46.8% | warn_typical_field |
+| NGC4085 | 3.27 (2.03–5.53) | 87% | 5.6% | warn_typical_field |
+| NGC4088 | 4.06 (2.42–6.8) | 93% | 3.8% | warn_typical_field |
+| NGC4100 | 4.47 (2.97–7.26) | 66% | 1.6% | warn_typical_field |
+| NGC4138 | 2.83 (1.93–4.45) | 92% | 2.5% | warn_typical_field |
+| NGC4157 | 4.31 (2.79–6.93) | 73% | 1.6% | warn_typical_field |
+| NGC4183 | 3.94 (2.63–6.34) | 93% | 3.6% | warn_typical_field |
+| NGC4214 | 2.45 (1.5–4.34) | 99% | 5.9% | warn_typical_field |
+| NGC4217 | 6.23 (3.71–10.3) | 96% | 2.7% | warn_typical_field |
 | NGC4389 | — (—–—) | — | — | fail_no_positive_gap |
-| NGC4559 | 7.94 (5.28–13.2) | 87% | 3.3% | warn_typical_field |
-| NGC5005 | 14 (8.94–23) | 65% | 1.6% | warn_typical_field |
-| NGC5033 | 5.07 (3.65–8.31) | 23% | 2.8% | — |
-| NGC5055 | 14.8 (7.5–52.6) | 70% | 9.5% | — |
-| NGC5371 | 3.47 (2.32–5.63) | 27% | 1.8% | warn_typical_field |
-| NGC5585 | 5.49 (3.72–9.28) | 83% | 5.1% | warn_typical_field |
-| NGC5907 | 10.3 (6.53–16.6) | 52% | 1.1% | warn_typical_field |
-| NGC5985 | 14.4 (9.62–23.6) | 81% | 0.5% | warn_typical_field |
-| NGC6015 | 5.58 (3.72–9.3) | 64% | 1.6% | warn_typical_field |
-| NGC6195 | 11 (7.27–18.3) | 72% | 1.4% | warn_typical_field |
-| NGC6503 | 3.01 (2.1–4.75) | 60% | 3.1% | warn_typical_field |
-| NGC6674 | 7.01 (4.61–11.7) | 54% | 0.7% | warn_typical_field |
-| NGC6789 | 4 (2.66–6.73) | 100% | 13.2% | warn_typical_field |
-| NGC6946 | 4.66 (3.32–7.62) | 32% | 5.2% | — |
-| NGC7331 | 7.91 (5.06–13.1) | 22% | 1.1% | warn_typical_field |
-| NGC7793 | 6.16 (3.96–10.6) | 58% | 4.5% | warn_typical_field |
-| NGC7814 | 6.59 (4.35–10.6) | 60% | 1.1% | warn_typical_field |
-| PGC51017 | 1.08 (1.03–1.22) | 98% | 1447.0% | warn_typical_field |
-| UGC00128 | 2.28 (1.69–3.64) | 35% | 2.3% | warn_typical_field |
-| UGC00191 | 3.93 (2.54–6.77) | 100% | 6.5% | warn_typical_field |
-| UGC00634 | 4.9 (3.19–8.91) | 65% | 3.5% | warn_typical_field |
-| UGC00731 | 4.91 (3.26–8.36) | 79% | 8.0% | warn_typical_field |
-| UGC00891 | 2.06 (1.52–3.21) | 97% | 11.2% | warn_typical_field |
-| UGC01230 | 1.88 (1.28–3.66) | 54% | 4.1% | warn_typical_field |
-| UGC01281 | 3.15 (2.17–5.02) | 84% | 13.8% | warn_typical_field |
-| UGC02023 | 3.14 (1.76–6.96) | 71% | 23.9% | warn_typical_field |
-| UGC02259 | 4.87 (3.21–7.93) | 78% | 5.5% | warn_typical_field |
-| UGC02455 | 2.67 (1.78–5.53) | 59% | — | warn_typical_field |
-| UGC02487 | 9.57 (6.27–15.9) | 65% | 0.4% | warn_typical_field |
-| UGC02885 | 18 (11.6–29.8) | 75% | 0.5% | warn_typical_field |
-| UGC02916 | 11.3 (7.37–19) | 48% | 1.7% | warn_typical_field |
-| UGC02953 | 5.5 (3.69–9.17) | 54% | 0.6% | warn_typical_field |
-| UGC03205 | 5.92 (4.01–9.92) | 31% | 1.1% | warn_typical_field |
-| UGC03546 | 4 (2.65–6.72) | 29% | 1.5% | warn_typical_field |
-| UGC03580 | 3.79 (2.64–6.29) | 48% | 2.6% | warn_typical_field |
-| UGC04278 | 9.32 (6.18–15.7) | 54% | 6.7% | warn_typical_field |
-| UGC04305 | 1.75 (1.29–3.6) | 76% | 527.2% | warn_typical_field |
-| UGC04325 | 6.52 (4.25–11.1) | 93% | 5.1% | warn_typical_field |
-| UGC04483 | 1.66 (1.33–2.38) | 98% | 88.2% | warn_typical_field |
-| UGC04499 | 4.65 (3.07–7.59) | 91% | 8.6% | warn_typical_field |
-| UGC05005 | 3.82 (2.52–6.71) | 97% | 4.1% | warn_typical_field |
-| UGC05253 | 7.7 (5.05–13.1) | 84% | 1.1% | warn_typical_field |
-| UGC05414 | 3.54 (2.33–5.98) | 96% | 15.3% | warn_typical_field |
-| UGC05716 | 3.53 (2.37–6.07) | 69% | 7.6% | warn_typical_field |
-| UGC05721 | 4.45 (3.01–7.47) | 80% | 6.2% | warn_typical_field |
-| UGC05750 | 4.06 (2.73–6.7) | 100% | 6.4% | warn_typical_field |
-| UGC05764 | 3.41 (2.39–5.84) | 67% | 12.9% | warn_typical_field |
-| UGC05829 | 5.01 (3.06–10.2) | 89% | 13.3% | warn_typical_field |
-| UGC05918 | 2.27 (1.68–3.64) | 78% | 23.7% | warn_typical_field |
-| UGC05986 | 5.81 (3.85–10) | 68% | 3.1% | warn_typical_field |
-| UGC05999 | 7.29 (4–15.3) | 73% | 4.4% | warn_typical_field |
-| UGC06399 | 5.06 (3.35–8.22) | 89% | 6.0% | warn_typical_field |
-| UGC06446 | 5.27 (3.59–8.94) | 68% | 6.2% | warn_typical_field |
-| UGC06614 | 9.65 (6.13–18.2) | 87% | 1.1% | warn_typical_field |
+| NGC4559 | 6.04 (4.01–10) | 92% | 3.3% | warn_typical_field |
+| NGC5005 | 7.1 (4.11–12.2) | 76% | 1.6% | warn_typical_field |
+| NGC5033 | 4.98 (3.55–8.19) | 71% | 2.8% | — |
+| NGC5055 | 8.85 (4.51–30.8) | 79% | 9.5% | — |
+| NGC5371 | 3.07 (1.92–5.48) | 62% | 1.8% | warn_typical_field |
+| NGC5585 | 3.87 (2.65–6.48) | 85% | 5.1% | warn_typical_field |
+| NGC5907 | 10.6 (6.71–17) | 95% | 1.1% | warn_typical_field |
+| NGC5985 | 9.75 (6.43–15.9) | 88% | 0.5% | warn_typical_field |
+| NGC6015 | 4.71 (3.16–7.88) | 78% | 1.6% | warn_typical_field |
+| NGC6195 | 10.7 (6.42–18.1) | 95% | 1.4% | warn_typical_field |
+| NGC6503 | 2.6 (1.85–4.06) | 79% | 3.1% | warn_typical_field |
+| NGC6674 | 4.71 (3.12–7.83) | 72% | 0.7% | warn_typical_field |
+| NGC6789 | 2.64 (1.85–4.33) | 100% | 13.2% | warn_typical_field |
+| NGC6946 | 2.9 (1.99–4.67) | 79% | 5.2% | — |
+| NGC7331 | 5.42 (3.38–8.7) | 66% | 1.1% | warn_typical_field |
+| NGC7793 | 4.16 (2.67–7.09) | 68% | 4.5% | warn_typical_field |
+| NGC7814 | 4.29 (2.87–6.87) | 86% | 1.1% | warn_typical_field |
+| PGC51017 | 1.01 (1–1.06) | 93% | 1447.0% | warn_typical_field |
+| UGC00128 | 2.37 (1.75–3.81) | 69% | 2.3% | warn_typical_field |
+| UGC00191 | 2.65 (1.8–4.47) | 100% | 6.5% | warn_typical_field |
+| UGC00634 | 3.67 (2.44–6.62) | 75% | 3.5% | warn_typical_field |
+| UGC00731 | 3.35 (2.29–5.61) | 84% | 8.0% | warn_typical_field |
+| UGC00891 | 1.81 (1.38–2.74) | 87% | 11.2% | warn_typical_field |
+| UGC01230 | 4.26 (2.26–9.26) | 99% | 4.1% | warn_typical_field |
+| UGC01281 | 2.62 (1.85–4.1) | 95% | 13.8% | warn_typical_field |
+| UGC02023 | 2.53 (1.57–6.1) | 85% | 23.9% | warn_typical_field |
+| UGC02259 | 3.32 (2.23–5.33) | 82% | 5.5% | warn_typical_field |
+| UGC02455 | — (—–—) | — | — | warn_typical_field, fail_no_positive_net_gap |
+| UGC02487 | 6.42 (4.18–10.7) | 76% | 0.4% | warn_typical_field |
+| UGC02885 | 11.9 (7.65–19.7) | 88% | 0.5% | warn_typical_field |
+| UGC02916 | 7.69 (4.88–12.9) | 66% | 1.7% | warn_typical_field |
+| UGC02953 | 5.04 (3.37–8.43) | 87% | 0.6% | warn_typical_field |
+| UGC03205 | 4.64 (3.15–7.71) | 61% | 1.1% | warn_typical_field |
+| UGC03546 | 3.02 (2–4.97) | 60% | 1.5% | warn_typical_field |
+| UGC03580 | 3.17 (2.24–5.2) | 75% | 2.6% | warn_typical_field |
+| UGC04278 | 5.72 (3.84–9.52) | 86% | 6.6% | warn_typical_field |
+| UGC04305 | 1.12 (1.14–2.94) | 49% | 527.2% | warn_typical_field |
+| UGC04325 | 4.57 (3.01–7.8) | 91% | 5.1% | warn_typical_field |
+| UGC04483 | 1.37 (1.17–1.82) | 94% | 88.2% | warn_typical_field |
+| UGC04499 | 3.26 (2.2–5.23) | 92% | 8.6% | warn_typical_field |
+| UGC05005 | 4.37 (2.84–7.77) | 99% | 4.1% | warn_typical_field |
+| UGC05253 | 6.18 (4.02–10.5) | 88% | 1.1% | warn_typical_field |
+| UGC05414 | 2.5 (1.72–4.14) | 98% | 15.3% | warn_typical_field |
+| UGC05716 | 2.62 (1.83–4.42) | 77% | 7.6% | warn_typical_field |
+| UGC05721 | 3.66 (2.51–6.1) | 90% | 6.2% | warn_typical_field |
+| UGC05750 | 3.14 (2.16–5.11) | 100% | 6.4% | warn_typical_field |
+| UGC05764 | 2.59 (1.88–4.35) | 76% | 12.9% | warn_typical_field |
+| UGC05829 | 3.42 (2.13–6.85) | 96% | 13.3% | warn_typical_field |
+| UGC05918 | 2.18 (1.62–3.48) | 97% | 23.7% | warn_typical_field |
+| UGC05986 | 7.43 (4.87–12.9) | 98% | 3.1% | warn_typical_field |
+| UGC05999 | 7.24 (3.91–15.4) | 97% | 4.4% | warn_typical_field |
+| UGC06399 | 4.35 (2.9–7.04) | 97% | 6.0% | warn_typical_field |
+| UGC06446 | 4.3 (2.96–7.25) | 86% | 6.2% | warn_typical_field |
+| UGC06614 | 7.07 (4.45–13.4) | 92% | 1.1% | warn_typical_field |
 | UGC06628 | — (—–—) | — | — | fail_no_positive_gap |
-| UGC06667 | 4.57 (3.08–7.63) | 73% | 5.3% | warn_typical_field |
-| UGC06786 | 4.28 (2.88–7.11) | 41% | 0.8% | warn_typical_field |
-| UGC06787 | 8.36 (5.65–13.8) | 49% | 0.7% | warn_typical_field |
-| UGC06818 | 3.71 (2.55–5.89) | 91% | 9.9% | warn_typical_field |
-| UGC06917 | 8.08 (5.4–13) | 83% | 4.2% | warn_typical_field |
-| UGC06923 | 6.33 (4.17–10.2) | 95% | 8.3% | warn_typical_field |
-| UGC06930 | 6.28 (4.13–10.2) | 66% | 4.1% | warn_typical_field |
-| UGC06973 | 9.33 (5.99–15.4) | 63% | 3.4% | warn_typical_field |
-| UGC06983 | 6.78 (4.59–11.1) | 77% | 3.6% | warn_typical_field |
-| UGC07089 | 3.83 (2.62–6.22) | 94% | 9.8% | warn_typical_field |
-| UGC07125 | 3.23 (2.18–5.39) | 67% | 14.5% | warn_typical_field |
-| UGC07151 | 5.29 (3.51–8.7) | 76% | 9.6% | warn_typical_field |
-| UGC07232 | 3.42 (2.39–5.4) | 84% | 41.3% | warn_typical_field |
-| UGC07261 | 5.87 (3.53–11.8) | 88% | 7.9% | warn_typical_field |
-| UGC07323 | 6.16 (4.01–10.6) | 88% | 9.5% | warn_typical_field |
-| UGC07399 | 6.37 (4.29–10.5) | 83% | 3.8% | warn_typical_field |
-| UGC07524 | 5.37 (3.61–8.73) | 89% | 7.4% | warn_typical_field |
-| UGC07559 | 2.16 (1.58–3.32) | 91% | 56.1% | warn_typical_field |
-| UGC07577 | 1.12 (1.05–1.28) | 88% | 670.1% | warn_typical_field |
-| UGC07603 | 2.71 (1.95–4.36) | 70% | 10.2% | warn_typical_field |
-| UGC07608 | 4.83 (2.94–10.5) | 92% | 9.5% | warn_typical_field |
-| UGC07690 | 3.49 (2.37–5.89) | 89% | 15.2% | warn_typical_field |
-| UGC07866 | 1.96 (1.46–2.96) | 90% | 56.7% | warn_typical_field |
-| UGC08286 | 4.88 (3.28–8.08) | 60% | 5.7% | warn_typical_field |
-| UGC08490 | 2.88 (2.08–4.67) | 55% | 6.1% | warn_typical_field |
-| UGC08550 | 3.73 (2.59–6.17) | 81% | 12.1% | warn_typical_field |
-| UGC08699 | 5.43 (3.78–8.94) | 55% | 1.4% | warn_typical_field |
-| UGC08837 | 3.03 (2.07–4.81) | 81% | 27.3% | warn_typical_field |
-| UGC09037 | 9.76 (6.43–16.1) | 65% | 2.6% | warn_typical_field |
-| UGC09133 | 6.02 (4.05–10.5) | 65% | 0.8% | warn_typical_field |
-| UGC09992 | 1.78 (1.25–3.48) | 77% | 60.1% | warn_typical_field |
-| UGC10310 | 5.04 (3.29–9.05) | 80% | 9.3% | warn_typical_field |
-| UGC11455 | 7.8 (5.1–12.6) | 47% | 0.8% | warn_typical_field |
-| UGC11557 | 4.46 (2.46–9.57) | 64% | 17.2% | warn_typical_field |
-| UGC11820 | 4 (2.66–7.29) | 79% | 6.9% | warn_typical_field |
-| UGC11914 | 15.5 (9.62–27.9) | 71% | 1.1% | warn_typical_field |
-| UGC12506 | 16.9 (11.3–27.5) | 61% | 0.7% | warn_typical_field |
-| UGC12632 | 4.58 (3.09–7.84) | 88% | 8.6% | warn_typical_field |
-| UGC12732 | 6.54 (4.23–11.7) | 89% | 5.5% | warn_typical_field |
-| UGCA281 | 1.82 (1.37–2.65) | 90% | 60.2% | warn_typical_field |
-| UGCA442 | 1.27 (1.12–1.64) | 28% | 11.9% | warn_typical_field |
-| UGCA444 | 1.68 (1.32–2.4) | 71% | 39.8% | warn_typical_field |
+| UGC06667 | 3.03 (2.12–4.96) | 81% | 5.3% | warn_typical_field |
+| UGC06786 | 4.87 (3.25–8.18) | 81% | 0.8% | warn_typical_field |
+| UGC06787 | 5.65 (3.82–9.32) | 73% | 0.7% | warn_typical_field |
+| UGC06818 | 2.59 (1.85–4.03) | 93% | 9.9% | warn_typical_field |
+| UGC06917 | 7.25 (4.83–11.6) | 96% | 4.2% | warn_typical_field |
+| UGC06923 | 4.23 (2.8–6.77) | 95% | 8.3% | warn_typical_field |
+| UGC06930 | 5.18 (3.37–8.47) | 89% | 4.1% | warn_typical_field |
+| UGC06973 | 3.89 (2.46–7.52) | 82% | 3.4% | warn_typical_field |
+| UGC06983 | 4.91 (3.35–7.99) | 82% | 3.6% | warn_typical_field |
+| UGC07089 | 2.83 (1.98–4.49) | 97% | 9.8% | warn_typical_field |
+| UGC07125 | 2.1 (1.52–3.35) | 71% | 14.5% | warn_typical_field |
+| UGC07151 | 4.61 (3.05–7.52) | 98% | 9.6% | warn_typical_field |
+| UGC07232 | 2.57 (1.85–3.98) | 88% | 41.3% | warn_typical_field |
+| UGC07261 | 5.31 (3.11–10.9) | 98% | 7.9% | warn_typical_field |
+| UGC07323 | 4.21 (2.69–7.3) | 96% | 9.5% | warn_typical_field |
+| UGC07399 | 4.47 (3.06–7.31) | 92% | 3.8% | warn_typical_field |
+| UGC07524 | 4.43 (2.99–7.12) | 98% | 7.4% | warn_typical_field |
+| UGC07559 | 1.72 (1.34–2.52) | 98% | 56.1% | warn_typical_field |
+| UGC07577 | 1.04 (1.01–1.11) | 82% | 670.1% | warn_typical_field |
+| UGC07603 | 2.23 (1.65–3.48) | 95% | 10.2% | warn_typical_field |
+| UGC07608 | 3.81 (2.36–8.27) | 98% | 9.5% | warn_typical_field |
+| UGC07690 | 2.47 (1.72–4.1) | 87% | 15.2% | warn_typical_field |
+| UGC07866 | 1.44 (1.19–2.01) | 94% | 56.7% | warn_typical_field |
+| UGC08286 | 5.19 (3.47–8.61) | 98% | 5.7% | warn_typical_field |
+| UGC08490 | 3.03 (2.17–4.95) | 91% | 6.1% | warn_typical_field |
+| UGC08550 | 2.54 (1.85–4.08) | 94% | 12.1% | warn_typical_field |
+| UGC08699 | 4.15 (2.87–6.78) | 72% | 1.4% | warn_typical_field |
+| UGC08837 | 2.48 (1.75–3.87) | 93% | 27.3% | warn_typical_field |
+| UGC09037 | 6.65 (4.33–10.8) | 88% | 2.6% | warn_typical_field |
+| UGC09133 | 4.32 (2.91–7.49) | 77% | 0.8% | warn_typical_field |
+| UGC09992 | 1.33 (1.09–2.35) | 80% | 60.1% | warn_typical_field |
+| UGC10310 | 3.24 (2.15–5.75) | 85% | 9.3% | warn_typical_field |
+| UGC11455 | 5.98 (3.75–9.54) | 87% | 0.8% | warn_typical_field |
+| UGC11557 | 2.24 (1.7–6.63) | 84% | 17.2% | warn_typical_field |
+| UGC11820 | 3.12 (2.12–5.62) | 88% | 6.9% | warn_typical_field |
+| UGC11914 | 8.06 (4.71–15.9) | 87% | 1.1% | warn_typical_field |
+| UGC12506 | 17.4 (11.6–28.4) | 97% | 0.7% | warn_typical_field |
+| UGC12632 | 3.16 (2.19–5.32) | 90% | 8.6% | warn_typical_field |
+| UGC12732 | 5.03 (3.29–9.01) | 99% | 5.5% | warn_typical_field |
+| UGCA281 | 1.42 (1.18–1.92) | 89% | 60.2% | warn_typical_field |
+| UGCA442 | 1.32 (1.15–1.74) | 57% | 11.9% | warn_typical_field |
+| UGCA444 | 1.42 (1.19–1.92) | 79% | 39.8% | warn_typical_field |

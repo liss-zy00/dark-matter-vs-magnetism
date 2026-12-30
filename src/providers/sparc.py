@@ -119,9 +119,12 @@ class SparcProvider:
         # Gravitational potentials (Phi) add up linearly: Phi_total = Phi_gas + Phi_disk + Phi_bulge.
         # Since Centripetal Force depends on V^2 / R, and F = -d(Phi)/dR,
         # velocities add up in quadrature: V_total^2 = V_gas^2 + V_disk^2 + V_bulge^2
-        df["baryonic_velocity_kms"] = np.sqrt(
-            df["gas_velocity_kms"] ** 2 + df["disk_velocity_kms"] ** 2 + df["bulge_velocity_kms"] ** 2
-        )
+        # SPARC gives V_gas < 0 where the gas pulls outward (central hole), so its sign must be kept.
+        df["baryonic_velocity_kms"] = np.sqrt(np.maximum(
+            df["gas_velocity_kms"] * df["gas_velocity_kms"].abs()
+            + df["disk_velocity_kms"] ** 2 + df["bulge_velocity_kms"] ** 2,
+            0.0,
+        ))
         # Per-shell stellar fraction of the baryonic V². Used by GasDensityEstimator and the
         # reliability gate to flag shells where stars (not gas) dominate the rotational support
         # — the spherical-shell ``M ≈ V_gas² r / G`` density estimator becomes unreliable there.
