@@ -207,9 +207,9 @@ Report: [`results/gas_vs_stars/gas_vs_stars_report.md`](results/gas_vs_stars/gas
 
 ### 4.6 Test 5 — which curve is off, the gas or the stars?
 
-Most likely the gas curve. Masers with full 3D motion rotate like the Cepheids, and beyond 14 kpc
-distance errors of 10–20 % in the line-of-sight method create a false excess as large as the published
-one. The excess at 10–14 kpc is not explained by this.
+Most likely the gas curve. Masers with full 3D motion rotate like the Cepheids. In the published data file
+the excess comes almost entirely from papers of 1979–1993 and from clouds whose distance was computed by
+assuming the rotation speed. Without them it drops from 26 to 8 km/s at 12–14 kpc.
 Report: [`results/gas_method/gas_method_report.md`](results/gas_method/gas_method_report.md).
 
 ## 5. Conclusions

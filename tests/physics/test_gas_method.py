@@ -23,3 +23,11 @@ def test_overestimated_distance_raises_radius_and_speed_together():
     r, v = line_of_sight_curve(l, np.zeros(1), v_lsr, 1.2 * d)
     assert r[0] > radius[0]
     assert np.isclose(v[0] / THETA0, r[0] / radius[0])
+
+
+def test_rescaling_is_exact_only_for_the_same_solar_radius():
+    from src.gas_sources import rescaled_speed
+
+    l, d = np.radians([120.0]), np.array([6.0])
+    assert np.isclose(rescaled_speed(l, d, 228.0, R0, 220.0)[1][0], 228.0)
+    assert rescaled_speed(l, d, 228.0, 8.5, 220.0)[1][0] > 235.0
