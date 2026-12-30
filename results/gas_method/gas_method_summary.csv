@@ -1,0 +1,28 @@
+case,8-10 kpc,10-12 kpc,12-14 kpc,14-16 kpc,16-18 kpc
+"Cepheids, full 3D motion (km/s)",231.65,226.64,228.12,221.60,218.31
+  error,0.70,0.72,0.67,0.71,1.92
+  stars,449.00,425.00,402.00,244.00,56.00
+"Masers (gas), full 3D motion (km/s)",232.27,229.47,227.91,,
+  error,1.85,3.03,3.62,,
+  sources,43.00,13.00,7.00,0.00,0.00
+Published gas excess over old stars (km/s),9.59,14.67,19.75,24.83,29.91
+"False excess, distance error 0% (|sin l|>0.35, clip 100)",-1.03,0.02,5.18,7.57,3.57
+"False excess, distance error 10% (|sin l|>0.35, clip 100)",-2.73,-0.80,5.17,11.64,20.97
+"False excess, distance error 15% (|sin l|>0.35, clip 100)",-3.96,-1.21,5.17,15.55,29.58
+"False excess, distance error 20% (|sin l|>0.35, clip 100)",-5.35,-1.70,5.24,19.49,35.39
+"False excess, distance error 30% (|sin l|>0.35, clip 100)",-8.41,-2.93,6.59,25.50,42.10
+"False excess, distance error 0% (|sin l|>0.2, clip 100)",-1.20,-0.03,4.99,6.75,2.05
+"False excess, distance error 10% (|sin l|>0.2, clip 100)",-2.91,-0.92,4.89,10.83,19.60
+"False excess, distance error 15% (|sin l|>0.2, clip 100)",-4.14,-1.38,4.93,14.71,28.14
+"False excess, distance error 20% (|sin l|>0.2, clip 100)",-5.52,-1.83,5.04,18.59,34.00
+"False excess, distance error 30% (|sin l|>0.2, clip 100)",-8.56,-3.04,6.28,24.48,40.52
+"False excess, distance error 0% (|sin l|>0.5, clip 100)",-0.81,-0.43,4.66,9.02,5.46
+"False excess, distance error 10% (|sin l|>0.5, clip 100)",-2.54,-1.14,5.38,12.06,22.57
+"False excess, distance error 15% (|sin l|>0.5, clip 100)",-3.76,-1.55,5.50,16.05,31.01
+"False excess, distance error 20% (|sin l|>0.5, clip 100)",-5.16,-2.01,5.72,20.01,36.47
+"False excess, distance error 30% (|sin l|>0.5, clip 100)",-8.22,-3.16,7.31,26.15,43.43
+"False excess, distance error 0% (|sin l|>0.35, clip 60)",-1.65,1.57,4.15,8.59,4.40
+"False excess, distance error 10% (|sin l|>0.35, clip 60)",-2.68,0.83,4.22,10.38,18.32
+"False excess, distance error 15% (|sin l|>0.35, clip 60)",-3.70,0.30,3.87,12.18,23.77
+"False excess, distance error 20% (|sin l|>0.35, clip 60)",-4.74,-0.45,3.77,14.19,26.58
+"False excess, distance error 30% (|sin l|>0.35, clip 60)",-6.95,-1.41,3.95,16.99,30.28

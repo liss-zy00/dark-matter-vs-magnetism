@@ -205,6 +205,13 @@ whole excess is excluded, if stars inherit the velocity of their gas. The 14 % i
 spiral arms can produce it. The full excess would also need ~25 µG of ordered field at 15 kpc.
 Report: [`results/gas_vs_stars/gas_vs_stars_report.md`](results/gas_vs_stars/gas_vs_stars_report.md).
 
+### 4.6 Test 5 — which curve is off, the gas or the stars?
+
+Most likely the gas curve. Masers with full 3D motion rotate like the Cepheids, and beyond 14 kpc
+distance errors of 10–20 % in the line-of-sight method create a false excess as large as the published
+one. The excess at 10–14 kpc is not explained by this.
+Report: [`results/gas_method/gas_method_report.md`](results/gas_method/gas_method_report.md).
+
 ## 5. Conclusions
 
 1. **Magnetic fields explain about 0–1 % of the dark-matter gap.** Only the regular field can pull
@@ -269,6 +276,7 @@ python -m src.required_field --regular-ratio 0.39 --output-dir results/required_
 python -m src.photon_mass                           # Test 3  → results/photon_mass/
 python -m src.photon_mass --length-from-size --output-dir results/photon_mass_size_scale
 python -m src.gas_vs_stars                          # Test 4  → results/gas_vs_stars/
+python -m src.gas_method                            # Test 5  → results/gas_method/
 ```
 
 The radio tests need only the files in `sources/`. The original Planck pipeline
