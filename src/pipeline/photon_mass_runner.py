@@ -25,6 +25,7 @@ from astropy import units as u
 from scipy.stats import chi2, spearmanr
 
 from src.config.thresholds import ASTROPHYSICAL_DEFAULTS, PHOTON_MASS, REQUIRED_FIELD
+from src.physics.disk_gas import disk_enclosed_gas_mass_kg
 from src.physics.photon_mass import (
     compton_length_to_mass_ev,
     intrinsic_scatter,
@@ -35,7 +36,6 @@ from src.physics.photon_mass import (
 )
 from src.physics.required_field import (
     capped_fraction_from_increments,
-    enclosed_gas_mass_kg,
     microgauss_to_energy_density,
 )
 from src.pipeline.constants import (
@@ -83,12 +83,12 @@ def _increments(
            ("radius_kpc", "observed_velocity_kms", "gas_velocity_kms", "disk_velocity_kms", "bulge_velocity_kms")}
     r_m = col["radius_kpc"] * _KPC_IN_M * distance
     gas = col["gas_velocity_kms"]
-    stars = (ASTROPHYSICAL_DEFAULTS.STELLAR_MASS_TO_LIGHT_3P6UM * col["disk_velocity_kms"] ** 2
-             + ASTROPHYSICAL_DEFAULTS.STELLAR_MASS_TO_LIGHT_BULGE_3P6UM * col["bulge_velocity_kms"] ** 2)
+    # The provider already applies the SPARC mass-to-light ratios to these two columns.
+    stars = col["disk_velocity_kms"] ** 2 + col["bulge_velocity_kms"] ** 2
     v2_bar = (gas * np.abs(gas) + light * stars) * distance
     gap = ((col["observed_velocity_kms"] * velocity) ** 2 - v2_bar) * 1.0e6 / r_m
     full_r = df["radius_kpc"].to_numpy(dtype=float) * _KPC_IN_M
-    mass = enclosed_gas_mass_kg(full_r, df["gas_velocity_kms"].to_numpy(dtype=float))[start:] * np.square(distance)
+    mass = disk_enclosed_gas_mass_kg(full_r, df["gas_velocity_kms"].to_numpy(dtype=float))[start:] * np.square(distance)
     h_m = REQUIRED_FIELD.GAS_HALF_THICKNESS_KPC * _KPC_IN_M * thickness
     needed = slab_needed_increments(r_m, mass, gap, h_m)
 

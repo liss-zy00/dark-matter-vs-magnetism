@@ -83,7 +83,8 @@ d(r²U)/dr = r² ρ_gas(r) gap(r)
 ```
 
 Its smallest non-negative solution is a **lower bound** on the field that would explain the whole
-gap. The gas density comes from SPARC's `V_gas` (helium included), placed in a layer of
+gap. The gas density comes from SPARC's `V_gas` (helium included), inverted as a thin disk
+([`src/physics/disk_gas.py`](src/physics/disk_gas.py)) and placed in a layer of
 half-thickness h = 1 kpc. That thickness is generous: thinner gas is denser and needs a stronger
 field.
 
@@ -149,43 +150,43 @@ Code: [`src/physics/birth_kick.py`](src/physics/birth_kick.py), [`src/gas_vs_sta
 
 | Geometry | Median coverage | Sign |
 |---|---:|---|
-| Pressure only | −3.0 % | outward (worse) in 8 of 9 |
-| Azimuthal (total field treated as ordered) | +3.4 % | inward in 9 of 9 |
-| Isotropic tangled | −1.0 % | outward in 8 of 9 |
+| Pressure only | −5.0 % | outward (worse) in 8 of 9 |
+| Azimuthal (total field treated as ordered) | +6.3 % | inward in 9 of 9 |
+| Isotropic tangled | −1.7 % | outward in 8 of 9 |
 
 ### 4.3 Test 2 — required field (173 of 175 galaxies with a positive outer gap)
 
 | Quantity | Median (p16–p84) |
 |---|---|
-| Field needed to close the gap at the last radius, whole disk | **12.2 µG** (5.8–21.9) |
-| Field needed, outer disk only | **10.2 µG** (4.3–16.8) |
+| Field needed to close the gap at the last radius, whole disk | **10.4 µG** (5.0–18.1) |
+| Field needed, outer disk only | **8.3 µG** (4.1–14.0) |
 | Same with the theory's own spherical gas density | 4.5 µG (dilutes the disk; too low) |
-| Alfvén speed the field would need, `√(gap·r)` | **85 km/s** (47–155), against ~10 km/s observed |
+| Alfvén speed the field would need, `√(gap·r)` | **86 km/s** (47–155), against ~10 km/s observed |
 | Magnetic energy needed / turbulent gas energy | **73×** (22–241) |
 
 **Share of the outer-disk gap** explained by a typical measured field (7.8 µG):
 
 | Field in the outer disk | Total field | Regular only | Regular + tangled |
 |---|---:|---:|---:|
-| Held constant out to the last radius (upper bound) | 33 % | **0.4 %** | 0.4 % |
-| Decaying as measured | 16 % | **0.2 %** | **−2.4 %** |
-| Same, with the largest measured regular/total ratio (0.39) | — | 2.5–5.3 % | 0.5–5.3 % |
+| Held constant out to the last radius (upper bound) | 57 % | **0.7 %** | 0.7 % |
+| Decaying as measured | 28 % | **0.4 %** | **−4.8 %** |
+| Same, with the largest measured regular/total ratio (0.39) | — | 4.3–9.2 % | 0.5–9.2 % |
 
 Inside the radio range, with each galaxy's own measured profile, the regular field explains
-0.01–0.5 % of the gap (0.1–6 % with ratio 0.39).
+0.02–0.9 % of the gap (0.2–11 % with ratio 0.39).
 
 Full tables per galaxy: [`results/required_field/required_field_report.md`](results/required_field/required_field_report.md),
 [`results/required_field_ratio039/required_field_report.md`](results/required_field_ratio039/required_field_report.md),
 [`results/resolved_field/resolved_field_report.md`](results/resolved_field/resolved_field_report.md).
 
-### 4.4 Test 3 — photon mass (171 galaxies)
+### 4.4 Test 3 — photon mass (172 galaxies)
 
 | Quantity | Field scale as measured | Field scale set by galaxy size |
 |---|---:|---:|
-| ξ needed to close the gap, median (p16–p84) | 6.1 (3.3–9.9) | 4.9 (2.3–8.9) |
-| Scatter between galaxies beyond the errors | 0.22 dex | 0.26 dex |
-| Galaxies where the median ξ matches the gap within a factor 2 | 46 % | 39 % |
-| **Largest share of the gap before the gas layer collapses**, median | **3.1 %** | **5.1 %** |
+| ξ needed to close the gap, median (p16–p84) | 4.4 (2.6–7.4) | 3.9 (2.1–6.6) |
+| Scatter between galaxies beyond the errors | 0.20 dex | 0.23 dex |
+| Galaxies where the median ξ matches the gap within a factor 2 | 51 % | 43 % |
+| **Largest share of the gap before the gas layer collapses**, median | **3.1 %** | **4.9 %** |
 
 For *l* = 1–50 pc the required mass would be about 10⁻²⁴–10⁻²³ eV, far below the secure limit of
 10⁻¹⁸ eV, so that limit does not exclude it. It is above the stronger galactic bound of
@@ -205,20 +206,27 @@ whole excess is excluded, if stars inherit the velocity of their gas. The 14 % i
 spiral arms can produce it. The full excess would also need ~25 µG of ordered field at 15 kpc.
 Report: [`results/gas_vs_stars/gas_vs_stars_report.md`](results/gas_vs_stars/gas_vs_stars_report.md).
 
+### 4.6 Test 5 — which curve is off, the gas or the stars?
+
+Most likely the gas curve. Masers with full 3D motion rotate like the Cepheids. In the published data file
+the excess comes almost entirely from papers of 1979–1993 and from clouds whose distance was computed by
+assuming the rotation speed. Without them it drops from 26 to 8 km/s at 12–14 kpc.
+Report: [`results/gas_method/gas_method_report.md`](results/gas_method/gas_method_report.md).
+
 ## 5. Conclusions
 
 1. **Magnetic fields explain about 0–1 % of the dark-matter gap.** Only the regular field can pull
    gas inward, and it carries about 1 % of the magnetic energy. The turbulent part, and the
    pressure of any field that weakens outward, push the other way.
-2. **Closing the gap would take ~10–12 µG of ordered field in the outer disk.** That is several
+2. **Closing the gap would take ~8–10 µG of ordered field in the outer disk.** That is several
    times the regular fields measured anywhere (~0.5–2.5 µG), with ~70 times the energy of the gas
    turbulence. Gas that thin cannot hold such a field in place.
 3. **The filament field of the original hypothesis (`B ∝ 1/r`) is force-free.**
 4. **The magnetic force acts on gas only, not on stars.** Even a large magnetic effect would leave
    the stellar rotation unexplained.
 5. **One loophole remains open.** No one has measured the regular field at 20–40 kpc. A
-   non-decaying regular field of ~3 µG there would raise the share to ~5 %; closing the gap would
-   take ~10 µG. Rotation-measure
+   non-decaying regular field of ~3 µG there would raise the share to ~9 %; closing the gap would
+   take ~8–10 µG. Rotation-measure
    grids of background radio sources behind nearby disks (LOFAR, SKA) can close this question.
    The code here only needs the new numbers.
 6. **A photon mass does not rescue the idea in its simple form.** The pull strong enough to close the
@@ -250,6 +258,12 @@ larger numbers. A review found these problems, all now fixed:
 | 5 | Free knobs (ionisation fraction 0.1–10 %, Δx) with the best-matching scenario selected | f_ion = 1 (gas is coupled), physical Δx, scenario fixed in advance |
 | 6 | Stellar mass-to-light Υ = 1 made the gap negative in massive spirals | SPARC convention Υ_disk = 0.5, Υ_bulge = 0.7 |
 | 7 | The total field was treated as if all of it were regular | regular/total ratio from Faraday-rotation measurements |
+| 8 | Gas mass came from the formula for a sphere: about 32 % more gas than the SPARC catalogue, and often none near the edge | thin-disk inversion of `V_gas`, checked against the catalogue (mass ratio 0.95) |
+| 9 | The sign of `V_gas` was dropped in the baryonic velocity (361 points in 48 galaxies, where the gas pulls outward) | sign kept |
+| 10 | Test 3 applied the stellar mass-to-light ratio twice, so stars weighed about half of what they should | applied once |
+
+Rows 8–10 were found after Tests 1–3 were first published here. They changed the numbers (field needed
+12.2 → 10.4 µG; share from the regular field 0.2–0.4 → 0.4–0.7 %) but not the conclusions.
 
 The Planck outputs under `results/galaxy_analysis/`, `results/graphs/`, `results/grid_results/`,
 `results/step_discovery/` and `results/step_validation/`, and the documents in `docs/academic/`,
@@ -269,6 +283,7 @@ python -m src.required_field --regular-ratio 0.39 --output-dir results/required_
 python -m src.photon_mass                           # Test 3  → results/photon_mass/
 python -m src.photon_mass --length-from-size --output-dir results/photon_mass_size_scale
 python -m src.gas_vs_stars                          # Test 4  → results/gas_vs_stars/
+python -m src.gas_method                            # Test 5  → results/gas_method/
 ```
 
 The radio tests need only the files in `sources/`. The original Planck pipeline

@@ -30,6 +30,8 @@ from astropy import units as u
 
 from src.config.thresholds import RELIABILITY_CUTS, RESOLVED_FIELD, UNCERTAINTY
 from src.physics.diagnostics.statistics import pearson_correlation_coefficient
+from src.physics.defaults import MIN_GAS_MASS_DENSITY
+from src.physics.disk_gas import disk_gas_surface_density
 from src.physics.gas_density import GasDensityEstimator
 from src.physics.kinematics import BaryonicGapCalculator
 from src.physics.resolved_field import (
@@ -208,6 +210,10 @@ def evaluate_galaxy(
             observed_velocity_kms=df["observed_velocity_kms"].to_numpy(dtype=float),
         )
     )
+    # Gas density of the thin disk that SPARC's V_gas describes, spread over the same layer thickness.
+    rho = disk_gas_surface_density(radius_m, df["gas_velocity_kms"].to_numpy(dtype=float)) / (_thickness * _KPC_IN_M)
+    clamped = rho < MIN_GAS_MASS_DENSITY
+    rho = np.maximum(rho, MIN_GAS_MASS_DENSITY)
     b_ug, acc = _accelerations_for_profile(scaled, radius_kpc, radius_m, rho)
     df["gas_mass_density"] = rho
     df["density_floor_clamped"] = np.asarray(clamped, dtype=bool)

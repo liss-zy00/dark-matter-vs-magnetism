@@ -472,6 +472,10 @@ contamination, but they do not turn the residual gas density into a true ISM
 density. A cross-validation against catalogued HI mass profiles is the
 natural next step.
 
+The radio-field, required-field and photon-mass tests no longer use it. They invert `V_gas` as a thin
+disk (`src/physics/disk_gas.py`), which reproduces the catalogued gas mass within 5 % (median), against 32 %
+too much for the spherical formula. Only the original Planck path still uses (3.4).
+
 ### 5.3 Phenomenological status of the Stokes anchor
 
 Equation (3.7) provides the correct **dimensions** for \(B\); it does not
@@ -547,10 +551,10 @@ points inward. With \(U = B^{2}/2\mu_{0}\) the inward radial force is
 \tag{5.1}
 \]
 
-whose smallest non-negative solution is a lower bound on \(B\). Gas enters through
-\(M_{\mathrm{gas}} = V_{\mathrm{gas}}|V_{\mathrm{gas}}|\,r/G\), either in a layer of half-thickness
-\(h\) (the physical case; \(h = 1\) kpc, generous) or in spherical shells (the estimator of
-Section 3.2, which dilutes the disk by \(h/r\)). Because (5.1) is exact between any two radii,
+whose smallest non-negative solution is a lower bound on \(B\). Gas comes
+from inverting \(V_{\mathrm{gas}}|V_{\mathrm{gas}}|\) as a thin disk, placed in a layer of half-thickness
+\(h\) (the physical case; \(h = 1\) kpc, generous). For comparison, the estimator of Section 3.2,
+\(M_{\mathrm{gas}} = V_{\mathrm{gas}}|V_{\mathrm{gas}}|\,r/G\) in spherical shells, dilutes the disk by \(h/r\). Because (5.1) is exact between any two radii,
 the share of the gap a given field explains is
 \(\sum \min(\Delta(r^{2}U), \Delta I) / \sum \Delta I\), with \(I = \int r^{2}\rho\,\mathrm{gap}\,dr\).
 

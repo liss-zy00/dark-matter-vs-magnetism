@@ -52,3 +52,6 @@ docs/personal/
 
 # Raw downloads for sources/cepheids
 sources/cepheids/raw/
+
+# Third-party data deposit, not redistributed (doi.org/10.5281/zenodo.20543192)
+sources/gas_curves/
