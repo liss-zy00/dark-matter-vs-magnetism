@@ -166,7 +166,7 @@ class NarrativeGenerator:
         lines.append(
             "*Interpretation:* Evidence here supports **consistency checks** between a magnetic pressure "
             "proxy and SPARC residuals under stated assumptions; it does not, by itself, establish uniqueness "
-            "against other non-baryonic or modified-gravity explanations. See `EG_MODEL_THEORY.md` for the "
+            "against other non-baryonic or modified-gravity explanations. See `docs/THEORY.md` for the "
             "conceptual hypothesis, the MHD bridge, and the inherent refinement parameters."
         )
 

@@ -58,7 +58,7 @@ UNIVERSAL_CONSTANTS: Final[UniversalConstants] = _build_universal_constants()
 class AstrophysicalDefaults:
     """Fixed numerical defaults for disk geometry, grid search, and CMB anchoring scale."""
 
-    # CMB energy density (J/m³) — dimensionful anchor for Stokes → B (see EG_MODEL_THEORY.md §3.3); not a field model.
+    # CMB energy density (J/m³) — dimensionful anchor for Stokes → B (see docs/THEORY.md §3.3); not a field model.
     CMB_ENERGY_DENSITY_J_M3: float
     # Floor on reconstructed gas density (kg/m³) when kinematic inversion yields non-positive shells.
     MIN_GAS_MASS_DENSITY_KG_M3: float

@@ -5,14 +5,14 @@
 > grid. A review in December 2026 found that the Planck beam is wider than the target disks (so
 > that path measures the Milky Way), fixed five further problems, and added two tests that use
 > fields measured in the galaxies themselves. The current method, numbers and conclusions are in
-> the [README](../../README.md). This file is kept for the record and is no longer maintained.
+> the [README](../../../README.md). This file is kept for the record and is no longer maintained.
 
 > **Audience.** Readers with general scientific literacy but without a
 > background in plasma physics or galactic dynamics. The text is technical
 > in vocabulary but linear in exposition: each section introduces only what
 > the next one needs. Metaphors are deliberately avoided; analogies, when
 > used, are physical.
-> **Formal version (with full mathematics):** [`../theory/EG_MODEL_THEORY_EN.md`](../theory/EG_MODEL_THEORY_EN.md).
+> **Formal version (with full mathematics):** [`../../../docs/THEORY.md`](../../../docs/THEORY.md).
 
 ---
 
@@ -100,7 +100,7 @@ The minus sign means the acceleration points from high-`u_B` toward low-`u_B`.
 This is **not** the textbook microscopic Lorentz force on a single charged
 particle; it is the macroscopic force density obtained when the same
 underlying physics is averaged over a fluid parcel. The full derivation is
-in `../theory/EG_MODEL_THEORY_EN.md`, §2.
+in `../../../docs/THEORY.md`, §2.
 
 ## 4. Why scale matters
 
@@ -157,7 +157,7 @@ The steps, in order, are:
 3. **Calibrate the magnetic field.** Convert the Planck Stokes amplitude
    `S(n̂) = √(Q² + U²)` at the galaxy's sky position into a field strength
    `B(n̂)` using a dimensional anchor (the CMB energy density, normalised
-   by the map median; see `../theory/EG_MODEL_THEORY_EN.md`, §3.3).
+   by the map median; see `../../../docs/THEORY.md`, §3.3).
 4. **Estimate the gradient.** Compare `u_B` at the central pixel pointing
    at the galaxy with the average `u_B` of neighbouring HEALPix pixels;
    divide by the physical separation to obtain `∇u_B`.
@@ -194,8 +194,8 @@ Two cautions are built into the reporting:
 The full list of known limitations — sky-plane vs disk-plane mismatch,
 indirect gas-density inversion, phenomenological calibration, dropped
 magnetic-tension term, distance and inclination uncertainties — lives in
-[`EG_MODEL_THEORY_EN.md`](../theory/EG_MODEL_THEORY_EN.md), Section 5, and in the
-[`docs/results_interpretation/`](../results_interpretation/) guides that track CSV columns and audit flags.
+[`THEORY.md`](../../../docs/THEORY.md), Section 5, and in the
+`archive/planck-version/docs/` guides that track CSV columns and audit flags.
 
 ## 8. What the project is not claiming
 

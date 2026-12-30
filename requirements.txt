@@ -1,4 +1,4 @@
-# Project: dark-matter (E-G Rotation-Curve Pipeline)
+# Dependencies of dark-matter-vs-magnetism
 #
 # Runtime + test dependencies actually imported by the codebase. Pinned to the
 # versions validated by the current passing test suite (96 tests, conda env

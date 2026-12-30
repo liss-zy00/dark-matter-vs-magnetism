@@ -9,7 +9,7 @@ what plasma density ``rho_req`` would be required to close the acceleration gap?
 The expected empirical result is that ``median(rho_req) ~ 1e-27 kg/m^3``, i.e. the
 density of the Warm Ionised Medium. Convergence to that value across the SPARC
 catalogue is the falsifiable prediction documented in
-:doc:`../../docs/results_interpretation/Scientific_Evidence_Narrative_EN`.
+:doc:`../../archive/planck-version/docs/Scientific_Evidence_Narrative_EN`.
 
 For each galaxy the helper:
 

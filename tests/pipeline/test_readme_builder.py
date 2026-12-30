@@ -9,6 +9,6 @@ def test_readme_mentions_magnetic_pressure():
 
 def test_software_guide_links_resolve_from_docs_folder():
     text = build_software_guide()
-    assert "](theory/EG_MODEL_THEORY_EN.md)" in text
+    assert "](THEORY.md)" in text
     assert "](docs/" not in text
     assert "](../sources/)" in text

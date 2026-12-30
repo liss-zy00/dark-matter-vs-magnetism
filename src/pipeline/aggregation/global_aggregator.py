@@ -5,7 +5,7 @@ figures are written by :mod:`src.reporting.publication_bundle` at the end of
 :func:`src.pipeline.runner.run_pipeline`.
 
 The data-dictionary JSON output was retired: the **conceptual** meaning of each column lives
-in ``EG_MODEL_THEORY.md`` (timeless theory) while the **operational** column listing is
+in ``docs/THEORY.md`` (timeless theory) while the **operational** column listing is
 regenerated into ``README.md`` per run.
 """
 

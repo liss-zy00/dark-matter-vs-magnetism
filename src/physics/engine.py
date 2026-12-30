@@ -177,7 +177,7 @@ class PhysicsEngine:
         gradient of the magnetic pressure ``P_B = B²/(2 μ₀)`` divided by the ionized mass density
         ``ρ_ion`` (the rest of the Lorentz term — the magnetic-tension contribution
         ``(B · ∇) B / μ₀ ρ_ion`` — is dropped in the ideal-MHD pressure-gradient branch; see
-        ``docs/theory/EG_MODEL_THEORY_EN.md`` Section 5 (limitations) and Section 2--3 for the
+        ``docs/THEORY.md`` Section 5 (limitations) and Section 2--3 for the
         pressure ansatz versus tension.
 
             a_B(r) = − ∇ u_B(r) / ρ_ion(r),     u_B = B² / (2 μ₀).

@@ -188,7 +188,7 @@ def _short_pipeline_closing_lines(
         stat_line_2 = f"{left2.ljust(left_w)}  |  {right2}"
 
     doc_detail_lines = [
-        "docs/results_interpretation/Data_Interpretation_Guide_EN.md",
+        "archive/planck-version/docs/Data_Interpretation_Guide_EN.md",
     ]
 
     outputs_block = format_pipeline_summary_section(

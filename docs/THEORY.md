@@ -4,7 +4,7 @@
 > behind the pipeline and the mathematical translation from physical principles to code.
 > It is intentionally **timeless**: it contains no execution results, no per-galaxy
 > values, and no runtime artefact paths. Concrete numbers from any specific pipeline
-> run live in `results/`; the conclusions are summarised in the [`README.md`](../../README.md).
+> run live in `results/`; the conclusions are summarised in the [`README.md`](../README.md).
 
 ---
 
@@ -518,7 +518,7 @@ gap shape without invoking magnetic pressure. Stronger falsifiability
 campaigns — anchor-sensitivity sweeps, cross-checks against the empirical
 RAR/BTFR, the magnetic-tension correction — are implemented or tracked in the
 codebase and validation artefacts under `results/` (see repository README and
-`docs/results_interpretation/` for how to read them).
+`archive/planck-version/docs/` for how to read them).
 
 ### 5.7 Planck resolution and foreground
 
@@ -622,6 +622,6 @@ was not checked. This code uses the formula, not the quoted number.
   already exercised in code versus what remains open.
 * **Reviewer asking what the test concludes for a specific dataset.** That
   question is answered by the runtime artefacts under `results/`
-  and the operator-facing summary in [`README.md`](../../README.md). Those
+  and the operator-facing summary in [`README.md`](../README.md). Those
   files are *not* part of this document by design — the theory must remain
   reproducible across runs and decoupled from any single execution.

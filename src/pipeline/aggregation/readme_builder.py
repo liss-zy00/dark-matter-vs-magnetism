@@ -35,9 +35,9 @@ def build_readme_manual() -> str:
             "This repository implements a batch pipeline that fuses **SPARC** kinematics, **NED** coordinates, "
             "**Planck** polarization (HEALPix, memmap), and an **MHD magnetic-pressure** test of the "
             "**acceleration gap** per galaxy. Scientific motivation and equations are in "
-            "[`docs/theory/EG_MODEL_THEORY_EN.md`](docs/theory/EG_MODEL_THEORY_EN.md); limitations of the ansatz "
+            "[`docs/THEORY.md`](docs/THEORY.md); limitations of the ansatz "
             "are summarized in Section 5 of that file. For how to read pipeline outputs, see "
-            "[`docs/results_interpretation/`](docs/results_interpretation/) (narratives and data guides). "
+            "[`archive/planck-version/docs/`](archive/planck-version/docs/) (narratives and data guides). "
             "Theory files are not overwritten by runs.",
             "",
             "## Pipeline logic (data flow)",
@@ -103,7 +103,7 @@ def build_readme_manual() -> str:
             "and full validation artefacts only for galaxies that passed the pre-filter, (4) **Phase 3 population Analysis** "
             "markdown, (5) **publication figures**, and (6) **supreme-cohort 3D PNG + Museum HTML** when PyVista is available. "
             "The console ends with one summary block. Column semantics: "
-            "[`docs/results_interpretation/Data_Interpretation_Guide_EN.md`](docs/results_interpretation/Data_Interpretation_Guide_EN.md).",
+            "[`archive/planck-version/docs/Data_Interpretation_Guide_EN.md`](archive/planck-version/docs/Data_Interpretation_Guide_EN.md).",
             "",
             "```bash",
             "conda activate dark-matter   # or: conda run -n dark-matter --no-capture-output python ...",
@@ -164,7 +164,7 @@ def build_readme_manual() -> str:
             "At each radius, `centripetal_acceleration` from `V_obs` exceeds `baryonic_acceleration` from `V_bar`; "
             "their difference is **`acceleration_gap`**. The engine estimates an MHD-style **magnetic pressure** "
             "acceleration `magnetic_pressure_acceleration` (not single-particle `q v × B`). See "
-            "[`docs/theory/EG_MODEL_THEORY_EN.md`](docs/theory/EG_MODEL_THEORY_EN.md) §2 (the MHD bridge) and §3 "
+            "[`docs/THEORY.md`](docs/THEORY.md) §2 (the MHD bridge) and §3 "
             "(mathematical implementation).",
             "",
             "Core formulas in code:",
@@ -272,7 +272,7 @@ def build_readme_manual() -> str:
             f"those that appear in `{VALIDATION_SCIENTIFIC_EVIDENCE_REPORT_FILENAME}` are then moved to `{GALAXY_ANALYSIS_TIER_SCIENTIFIC_EVIDENCE_DIRNAME}/` "
             f"(same artefacts). All other grid entrants use `{GALAXY_ANALYSIS_TIER_NOT_RELIABLE_DIRNAME}/` (CSV+JSON only in normal runs — no per-galaxy PNG pass).",
             "- column semantics: this guide (Outputs section) is the operational dictionary; "
-            "the physics behind each column is in [`docs/theory/EG_MODEL_THEORY_EN.md`](docs/theory/EG_MODEL_THEORY_EN.md) §3",
+            "the physics behind each column is in [`docs/THEORY.md`](docs/THEORY.md) §3",
             "",
             "## Reliability audit (`audit_flags`)",
             "",

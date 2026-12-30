@@ -72,7 +72,7 @@ class PlasmaDiagnostics:
     plasma_temperature_k : float
         Thermal temperature (K) used for the warm-ionized-medium proxy. The current pipeline
         uses a single, configurable temperature; per-galaxy thermometry is future work
-        (see ``docs/theory/EG_MODEL_THEORY_EN.md`` Section 5).
+        (see ``docs/THEORY.md`` Section 5).
     """
 
     mu0: float = UNIVERSAL_CONSTANTS.MU0_SI
