@@ -86,7 +86,8 @@ Its smallest non-negative solution is a **lower bound** on the field that would 
 gap. The gas density comes from SPARC's `V_gas` (helium included), inverted as a thin disk
 ([`src/physics/disk_gas.py`](src/physics/disk_gas.py)) and placed in a layer of
 half-thickness h = 1 kpc. That thickness is generous: thinner gas is denser and needs a stronger
-field.
+field. `V_gas` contains no molecular gas, so the density is too low where H₂ matters (inner disks, mainly
+Test 1). This also favours the hypothesis: denser gas would lower the magnetic share.
 
 Because the equation is exact between any two radii, the **share of the gap** that a given field
 explains is
@@ -211,6 +212,8 @@ Report: [`results/gas_vs_stars/gas_vs_stars_report.md`](results/gas_vs_stars/gas
 Most likely the gas curve. Masers with full 3D motion rotate like the Cepheids. In the published data file
 the excess comes almost entirely from papers of 1979–1993 and from clouds whose distance was computed by
 assuming the rotation speed. Without them it drops from 26 to 8 km/s at 12–14 kpc.
+Part of the rest may be a mismatch of conventions: Θ0 = 236.3 km/s goes with a Solar motion of 12.2 km/s, but
+radio V_LSR normally uses 15.3 km/s. If the sources follow that standard, this alone adds 4–7 km/s at 10–18 kpc.
 Report: [`results/gas_method/gas_method_report.md`](results/gas_method/gas_method_report.md).
 
 ## 5. Conclusions
