@@ -5,11 +5,11 @@
 > grid. A review in December 2026 found that the Planck beam is wider than the target disks (so
 > that path measures the Milky Way), fixed five further problems, and added two tests that use
 > fields measured in the galaxies themselves. The current method, numbers and conclusions are in
-> the [README](../../README.md). This file is kept for the record and is no longer maintained.
+> the [README](../../../README.md). This file is kept for the record and is no longer maintained.
 
 ## Purpose
 
-This document complements [`Scientific_Evidence_Narrative_EN.md`](Scientific_Evidence_Narrative_EN.md) with **short question-and-answer blocks** for the main headline columns in Discovery outputs and in `validation_scientific_evidence_report.csv`. It does **not** duplicate the full semantics of `audit_flags`; for that, see §5 of the narrative and the methodology §4.4 in [`Draft_Paper_EG_Model_EN.md`](../academic/Draft_Paper_EG_Model_EN.md).
+This document complements [`Scientific_Evidence_Narrative_EN.md`](Scientific_Evidence_Narrative_EN.md) with **short question-and-answer blocks** for the main headline columns in Discovery outputs and in `validation_scientific_evidence_report.csv`. It does **not** duplicate the full semantics of `audit_flags`; for that, see §5 of the narrative and the methodology §4.4 in [`Draft_Paper_EG_Model_EN.md`](Draft_Paper_EG_Model_EN.md).
 
 **Cohorts.** `validation_scientific_evidence_report.csv` only contains *supreme rows* (reliable + inclination quality) that pass the Im / photometric-LSB morphology filter **and** the coverage-ratio window **0.2–5.0** (`build_direct_evidence_rows`). For the full `validation_is_reliable` cohort, use `validation_reliable.csv` + `validation_consistency_audit.md` (narrative §1).
 

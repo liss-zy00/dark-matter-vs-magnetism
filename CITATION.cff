@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Dark matter vs magnetism: how much of the missing pull in galaxies could magnetic fields explain?"
+message: "If you use this code or these results, please cite this repository and the input catalogues listed in the README."
+type: software
+authors:
+  - alias: Lizzy
+repository-code: "https://github.com/liss-zy00/dark-matter-vs-magnetism"
+license: MIT
+date-released: 2026-12-30

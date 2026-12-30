@@ -15,7 +15,7 @@ The ``rotation_dataframe`` holds SPARC kinematic inputs in km/s and kpc. After t
 runs, additional SI-unit columns (``radius_m``, ``observed_velocity_ms``,
 ``centripetal_acceleration``, ``acceleration_gap``, ``magnetic_pressure_acceleration`` …)
 are appended. The conceptual / mathematical meaning of each derived quantity is documented
-in :doc:`EG_MODEL_THEORY` (§3, *Mathematical Implementation*). Operational column listings
+in ``docs/THEORY.md`` (§3, *Mathematical Implementation*). Operational column listings
 live in the runtime ``README.md`` so this domain model stays implementation-agnostic.
 """
 

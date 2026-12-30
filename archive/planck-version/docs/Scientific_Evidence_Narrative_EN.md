@@ -5,12 +5,12 @@
 > grid. A review in December 2026 found that the Planck beam is wider than the target disks (so
 > that path measures the Milky Way), fixed five further problems, and added two tests that use
 > fields measured in the galaxies themselves. The current method, numbers and conclusions are in
-> the [README](../../README.md). This file is kept for the record and is no longer maintained.
+> the [README](../../../README.md). This file is kept for the record and is no longer maintained.
 
 > **Purpose.** This document is the **stable reading guide** for the
 > artefacts produced by the pipeline (the per-galaxy CSV summary, the
 > publication figure bundle under `results/graphs/population/` and co-located per-galaxy PNGs under `results/galaxy_analysis/`, and the per-galaxy `audit_flags` list). The module
-> [`src/reporting/narrative.py`](../../src/reporting/narrative.py) can generate Markdown prose from reliable rows, but **the main CLI (`python src/main.py`) does not write** that file under `results/` by default. **This guide**
+> [`src/reporting/narrative.py`](../../../src/reporting/narrative.py) can generate Markdown prose from reliable rows, but **the main CLI (`python src/main.py`) does not write** that file under `results/` by default. **This guide**
 > explains *what each column means*, *how to read each plot*, and *what
 > conclusions are licensed by each combination of values*. It deliberately
 > avoids freezing per-galaxy numbers from any single execution.
@@ -27,10 +27,10 @@ The pipeline writes many artefacts. For **statistics on the full validation coho
 2. **`results/step_validation/validation_reliable.csv`** — one row per galaxy with `validation_is_reliable == True` (best scenario already folded into the inventory row).
 3. **`results/step_validation/validation_all.csv`** — every galaxy that entered the grid (reliable or not).
 
-**`results/step_validation/validation_scientific_evidence_report.csv` does *not* replace step 2.** It is a **direct-evidence slice** built in [`build_direct_evidence_rows`](../../src/pipeline/aggregation/global_aggregator.py) from *supreme rows* (galaxies that are `validation_is_reliable` **and** pass the processor inclination-quality gate). A galaxy is written only if it additionally satisfies:
+**`results/step_validation/validation_scientific_evidence_report.csv` does *not* replace step 2.** It is a **direct-evidence slice** built in [`build_direct_evidence_rows`](../../../src/pipeline/aggregation/global_aggregator.py) from *supreme rows* (galaxies that are `validation_is_reliable` **and** pass the processor inclination-quality gate). A galaxy is written only if it additionally satisfies:
 
-- morphology **Im (Dwarf Irregulars)** **or** photometric LSB (threshold `RELIABILITY_CUTS.PHOTOMETRIC_LSB_SB_THRESHOLD`; see [`include_in_scientific_evidence_report`](../../src/pipeline/per_galaxy/morphology.py));
-- a finite `theoretical_gap_coverage_ratio` inside **[0.2, 5.0]** (`RELIABILITY_CUTS.DIRECT_EVIDENCE_RATIO_MIN/MAX` in [`thresholds.py`](../../src/config/thresholds.py)).
+- morphology **Im (Dwarf Irregulars)** **or** photometric LSB (threshold `RELIABILITY_CUTS.PHOTOMETRIC_LSB_SB_THRESHOLD`; see [`include_in_scientific_evidence_report`](../../../src/pipeline/per_galaxy/morphology.py));
+- a finite `theoretical_gap_coverage_ratio` inside **[0.2, 5.0]** (`RELIABILITY_CUTS.DIRECT_EVIDENCE_RATIO_MIN/MAX` in [`thresholds.py`](../../../src/config/thresholds.py)).
 
 Expect **far fewer rows** than `validation_reliable.csv`. Use this CSV for Im/LSB synthesis and population panels that read it; reviewers who need the **entire** reliable cohort should start from `validation_reliable.csv` + the audit.
 
@@ -38,13 +38,13 @@ Expect **far fewer rows** than `validation_reliable.csv`. Use this CSV for Im/LS
 
 ## 2. Columns of `validation_scientific_evidence_report.csv`
 
-Each CSV row is produced from a *supreme row* (§1), enriched in [`build_direct_evidence_rows`](../../src/pipeline/aggregation/global_aggregator.py), and written by [`save_scientific_evidence_report`](../../src/reporting/persistence/exporter.py). The full column schema (including `validation_status`, `wim_density_match_score`, beam diagnostics) lives in the exporter — the subsections below focus on the highest-physics-weight fields.
+Each CSV row is produced from a *supreme row* (§1), enriched in [`build_direct_evidence_rows`](../../../src/pipeline/aggregation/global_aggregator.py), and written by [`save_scientific_evidence_report`](../../../src/reporting/persistence/exporter.py). The full column schema (including `validation_status`, `wim_density_match_score`, beam diagnostics) lives in the exporter — the subsections below focus on the highest-physics-weight fields.
 
 The columns described here are the ones that carry physical meaning for
 the test. They are produced by
-[`src/pipeline/per_galaxy/metrics_builder.py`](../../src/pipeline/per_galaxy/metrics_builder.py)
+[`src/pipeline/per_galaxy/metrics_builder.py`](../../../src/pipeline/per_galaxy/metrics_builder.py)
 and persisted by
-[`src/reporting/persistence/exporter.py`](../../src/reporting/persistence/exporter.py).
+[`src/reporting/persistence/exporter.py`](../../../src/reporting/persistence/exporter.py).
 
 The table also carries **Discovery headline fields** merged from Phase 1
 (`required_density_for_match`, `convergence_ratio_to_wim`, `delta_r_m`,
@@ -112,7 +112,7 @@ disambiguate.
 ### 2.5 Audit columns
 
 - `audit_flags` — string list carried from the supreme-row snapshot; empty means **no blocking `fail_*` codes** on the validation inventory (`warn_*` remain informational). Exact codes: §4.
-- `validation_status` — label from [`_validation_status_supreme`](../../src/pipeline/aggregation/global_aggregator.py): `SUPREME` (high-provenance subset), `DATA_LIMITED` (Planck beam larger than the disk-diameter proxy), or `STANDARD`. Do **not** confuse with the inventory column `validation_is_reliable` (every row here already passed reliability + inclination before the morphology/ratio filters).
+- `validation_status` — label from [`_validation_status_supreme`](../../../src/pipeline/aggregation/global_aggregator.py): `SUPREME` (high-provenance subset), `DATA_LIMITED` (Planck beam larger than the disk-diameter proxy), or `STANDARD`. Do **not** confuse with the inventory column `validation_is_reliable` (every row here already passed reliability + inclination before the morphology/ratio filters).
 
 On per-scenario grid CSVs under `results/grid_results/`, the boolean **`is_reliable`** still means “no `fail_*` in that \((\Delta x, f_{\mathrm{ion}})\) cell”.
 
@@ -174,8 +174,8 @@ Every grid galaxy carries `audit_flags` as the structured gate vocabulary. Rows 
 **`validation_scientific_evidence_report.csv`** are supreme-row snapshots (reliable +
 inclination quality) **after** the morphology and coverage-ratio filters from §1; they
 may still include informational `warn_*` tags. The canonical code list is in
-[`src/pipeline/per_galaxy/metrics_builder.py`](../../src/pipeline/per_galaxy/metrics_builder.py)
-and the matching section of [`README.md`](../../README.md) ("Reliability audit").
+[`src/pipeline/per_galaxy/metrics_builder.py`](../../../src/pipeline/per_galaxy/metrics_builder.py)
+and the matching section of [`README.md`](../../../README.md) ("Reliability audit").
 
 | Code                       | Meaning                                                                                              | Blocking? |
 | -------------------------- | ---------------------------------------------------------------------------------------------------- | --------- |
@@ -211,7 +211,7 @@ anchor sweep (§5.3).
 The pipeline emits the audit code `fail_lat` and rejects the galaxy whenever
 the galactic latitude satisfies $|b| < 20^\circ$. The canonical threshold lives
 in
-[`RELIABILITY_CUTS.MIN_GALACTIC_LATITUDE_DEG = 20.0`](../../src/config/thresholds.py).
+[`RELIABILITY_CUTS.MIN_GALACTIC_LATITUDE_DEG = 20.0`](../../../src/config/thresholds.py).
 The motivation is instrumental, not cosmological: the equatorial band of the
 Milky Way concentrates polarised dust whose thermal emission saturates the
 Stokes signal in the Planck band used as input (353 GHz). At low latitudes,
@@ -238,7 +238,7 @@ built on robust statistics over the radial-shell ensemble.
   $\log_{10}(|a_B|/|a_c|)$ at each shell and rejects those falling outside
   $\mathrm{median} \pm N\,\sigma_{\mathrm{MAD}}$, with $N = 3.0$ and
   $\sigma_{\mathrm{MAD}} = 1.4826 \times \mathrm{MAD}$. The parameter $N$ is
-  [`MAG_PRESSURE_RATIO_OUTLIER_SIGMA = 3.0`](../../src/config/thresholds.py).
+  [`MAG_PRESSURE_RATIO_OUTLIER_SIGMA = 3.0`](../../../src/config/thresholds.py).
   Shells outside this window are dropped *individually*: one anomalous shell
   never invalidates a whole galaxy.
 - **Galaxy-level population filter.** If more than
@@ -262,20 +262,20 @@ $\Delta r_{\mathrm{phys}} = D_{\mathrm{gal}}\cdot\theta_{\mathrm{HEALPix}}$,
 rather than the exploratory `scenario_gradient_scale_kpc` knob used in validation. Each
 galaxy contributes rows to the four Discovery artefacts below.
 
-- [`results/step_discovery/discovery_all.csv`](../../results/step_discovery/discovery_all.csv)
+- [`results/step_discovery/discovery_all.csv`](../results/step_discovery/discovery_all.csv)
   — every processed galaxy, with the exclusion reason preserved in
   `audit_flags`.
-- [`results/step_discovery/discovery_reliable.csv`](../../results/step_discovery/discovery_reliable.csv)
+- [`results/step_discovery/discovery_reliable.csv`](../results/step_discovery/discovery_reliable.csv)
   — the `discovery_is_reliable == True` subset; use this for population medians of
   \(\rho_{\mathrm{req}}\) over the clean Discovery cohort.
-- [`results/step_discovery/discovery_not_reliable.csv`](../../results/step_discovery/discovery_not_reliable.csv)
+- [`results/step_discovery/discovery_not_reliable.csv`](../results/step_discovery/discovery_not_reliable.csv)
   — the complement of `discovery_reliable` (same schema).
-- [`results/step_discovery/discovery_cohort_rho_band.csv`](../../results/step_discovery/discovery_cohort_rho_band.csv)
+- [`results/step_discovery/discovery_cohort_rho_band.csv`](../results/step_discovery/discovery_cohort_rho_band.csv)
   — the *internal-consistency* short list: Discovery-reliable rows whose
   `required_density_for_match` lies in the multiplicative band
   `[0.7, 1.3]` around the **median** `required_density_for_match` over the reliable subset
   (see `ResultPersister.DISCOVERY_ELITE_BAND_RELATIVE_MIN/MAX` in
-  [`exporter.py`](../../src/reporting/persistence/exporter.py)).
+  [`exporter.py`](../../../src/reporting/persistence/exporter.py)).
   When that dynamic band cannot be formed, there is no additional cohort: all dependent
   rows receive `discovery_is_elite = False` and `discovery_elite_band_source = none`.
 
@@ -305,8 +305,8 @@ invalidate the formalism; it forces joint reading with:
 - `validation_anchor_sensitivity_sweep.csv` (dex shift between the CMB dimensional anchor and a
   turbulent equipartition floor in the Stokes→Tesla bridge);
 - the discussion of finite-beam dilution and calibration leverage in Section 5 of
-  [`EG_MODEL_THEORY_EN.md`](../theory/EG_MODEL_THEORY_EN.md) and in the data interpretation guides under
-  [`docs/results_interpretation/`](../results_interpretation/).
+  [`THEORY.md`](../../../docs/THEORY.md) and in the data interpretation guides under
+  `archive/planck-version/docs/`.
 
 Physical reading: when \(\rho_{\mathrm{req}}\) **approaches** \(10^{-27}\,\mathrm{kg\,m^{-3}}\)
 *after* these diagnostics, the WIM-coupling narrative remains plausible; when it stays high,
@@ -343,7 +343,7 @@ than Discovery-reliable). Merged validation tables still expose `discovery_is_re
 `discovery_is_elite` with **Discovery** semantics.
 
 Changing the definition of \(\rho_{\mathrm{req}}\) in §4.2 of
-[`Draft_Paper_EG_Model_EN.md`](../academic/Draft_Paper_EG_Model_EN.md), or
+[`Draft_Paper_EG_Model_EN.md`](Draft_Paper_EG_Model_EN.md), or
 the elite-band constants (`DISCOVERY_ELITE_BAND_*`), requires updating this
 paragraph and its PT mirror in the same commit.
 
@@ -353,9 +353,9 @@ Even if `theoretical_gap_coverage_ratio ≈ 1` for many reliable galaxies
 and the Pearson correlation is positive, the result is not yet a
 displacement of the dark-matter interpretation. The following limitations
 must be cleared before the claim is statistically robust (see Section 5 of
-[`EG_MODEL_THEORY_EN.md`](../theory/EG_MODEL_THEORY_EN.md) and Section 6 of this narrative); several already have **partial mitigations** in the current code — the open question is whether they satisfy an external referee:
+[`THEORY.md`](../../../docs/THEORY.md) and Section 6 of this narrative); several already have **partial mitigations** in the current code — the open question is whether they satisfy an external referee:
 
-1. **Disk vs sky gradient geometry.** The engine already estimates `||∇u_B||` with a disk-plane LSQ fit when PA and inclination exist (`disk_plane_pressure_gradient`); when PA is missing it falls back to an axisymmetric sky-plane path (`warn_no_pa`). Mixing HEALPix neighbour geometry, `scenario_gradient_scale_kpc`, and disk physics nevertheless remains a reading limitation — see [`PhysicsEngine`](../../src/physics/engine.py) caveats.
+1. **Disk vs sky gradient geometry.** The engine already estimates `||∇u_B||` with a disk-plane LSQ fit when PA and inclination exist (`disk_plane_pressure_gradient`); when PA is missing it falls back to an axisymmetric sky-plane path (`warn_no_pa`). Mixing HEALPix neighbour geometry, `scenario_gradient_scale_kpc`, and disk physics nevertheless remains a reading limitation — see [`PhysicsEngine`](../../../src/physics/engine.py) caveats.
 2. **Uncertainty on the headline ratio.** Catalogue uncertainties on \(D\), \(i\), and \(V_{\mathrm{flat}}\) are already propagated into `theoretical_gap_coverage_ratio_p16` / `_p84` via closed-form Monte Carlo. This is **not** a full Bayesian posterior and does not propagate correlated Stokes noise or local \(B\) calibration errors.
 3. **Stokes→Tesla anchor.** `validation_anchor_sensitivity_sweep.csv` quantifies the dex shift between the default CMB dimensional anchor and a turbulent equipartition floor; it does **not** implement observational synchrotron-based anchors per galaxy.
 4. **Magnetic tension.** A logarithmic-spiral toy tension branch exists (`theoretical_gap_coverage_ratio_full_lorentz`) but is disabled for irregular/BCD hosts (`warn_pure_pressure`). Predictive tension still needs sampled 3D geometry beyond the toy.

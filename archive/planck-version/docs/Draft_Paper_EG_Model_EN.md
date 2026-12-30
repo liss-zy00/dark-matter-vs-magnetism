@@ -5,7 +5,7 @@
 > grid. A review in December 2026 found that the Planck beam is wider than the target disks (so
 > that path measures the Milky Way), fixed five further problems, and added two tests that use
 > fields measured in the galaxies themselves. The current method, numbers and conclusions are in
-> the [README](../../README.md). This file is kept for the record and is no longer maintained.
+> the [README](../../../README.md). This file is kept for the record and is no longer maintained.
 
 > **Status: working draft.** Structural template for a future submission to a
 > peer-reviewed venue (e.g. MNRAS or A&A). The numerical results that populate
@@ -361,8 +361,8 @@ pipeline reports both outcomes with the same audit trail.
 
 ## 6. Limitations and Planned Refinements
 
-A complete enumeration is in Section 5 of [`EG_MODEL_THEORY_EN.md`](../theory/EG_MODEL_THEORY_EN.md)
-and in the operator-facing guides under [`docs/results_interpretation/`](../results_interpretation/). The principal items are:
+A complete enumeration is in Section 5 of [`THEORY.md`](../../../docs/THEORY.md)
+and in the operator-facing guides under `archive/planck-version/docs/`. The principal items are:
 
 1. **Disk-frame deprojection.** The scalar gradient `Δu_B / Δx` is
    sky-projected; the dynamically relevant component is the disk-plane
