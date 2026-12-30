@@ -40,6 +40,7 @@ The project is built as a **falsification test**: a "no" is reported with the sa
 | SPARC rotation curves (175 galaxies) | `V_obs`, `V_gas`, `V_disk`, `V_bulge` per radius | Lelli, McGaugh & Schombert 2016, AJ 152, 157 |
 | Radio-synchrotron field profiles B(r) (18 galaxies, 7 usable) | measured total field strength along the radius | published papers, listed per row in [`sources/radio_synchrotron/b_field_profiles.csv`](sources/radio_synchrotron/b_field_profiles.csv) |
 | Regular-field measurements (6 galaxies) | share of the field that is large-scale and ordered (from Faraday rotation) | [`sources/radio_synchrotron/regular_field_ratios.csv`](sources/radio_synchrotron/regular_field_ratios.csv) |
+| Classical Cepheids (2 427) | ages and velocities of young Milky Way stars | Gaia DR4, 2MASS, WISE; see [`sources/cepheids/`](sources/cepheids/README.md) |
 | Planck thermal-dust polarisation (HEALPix) | the original field estimate (see §6) | Planck Legacy Archive (not in git; see [`sources/planck/`](sources/planck/README.md)) |
 | NED, Cosmicflows distances, morphology | coordinates, distances, sample cuts | see [`sources/`](sources/README.md) |
 
@@ -124,6 +125,15 @@ with *l* the correlation length of the tangled field. Two questions are asked in
 Code: [`src/physics/photon_mass.py`](src/physics/photon_mass.py),
 [`src/pipeline/photon_mass_runner.py`](src/pipeline/photon_mass_runner.py). Derivation: theory §5.10.
 
+### 3.5 Test 4 — do young stars remember faster gas?
+
+[Nelson, Sofue & Williams 2026](https://arxiv.org/abs/2606.11872) report that Milky Way gas rotates faster
+than old stars, and mention magnetic fields as a possible reason. A star born from magnetically
+supported gas loses that support ([Battaner et al. 2002](https://arxiv.org/abs/astro-ph/0204073)) and must
+move outward first, by an amount that depends on its age. Gaia DR4 Cepheids have both ages and velocities.
+
+Code: [`src/physics/birth_kick.py`](src/physics/birth_kick.py), [`src/gas_vs_stars.py`](src/gas_vs_stars.py).
+
 ## 4. Results
 
 ### 4.1 Measured fields
@@ -188,6 +198,13 @@ assumes isotropic tangling, as the model does; a field with a much smaller verti
 evade it. Reports: [`results/photon_mass/photon_mass_report.md`](results/photon_mass/photon_mass_report.md),
 [`results/photon_mass_size_scale/photon_mass_report.md`](results/photon_mass_size_scale/photon_mass_report.md).
 
+### 4.5 Test 4 — gas against stars in the Milky Way (1 133 Cepheids)
+
+The Cepheids carry **14 ± 4 %** of the claimed excess, and at most ~40 % in the worst case tried. The
+whole excess is excluded, if stars inherit the velocity of their gas. The 14 % is not a detection:
+spiral arms can produce it. The full excess would also need ~25 µG of ordered field at 15 kpc.
+Report: [`results/gas_vs_stars/gas_vs_stars_report.md`](results/gas_vs_stars/gas_vs_stars_report.md).
+
 ## 5. Conclusions
 
 1. **Magnetic fields explain about 0–1 % of the dark-matter gap.** Only the regular field can pull
@@ -207,6 +224,8 @@ evade it. Reports: [`results/photon_mass/photon_mass_report.md`](results/photon_
 6. **A photon mass does not rescue the idea in its simple form.** The pull strong enough to close the
    gap would flatten the gas disk: typically only 3–5 % of the gap is allowed. No single ξ fits all
    galaxies either, although an *l* that differs between galaxies could absorb that.
+7. **Magnetism does not explain why Milky Way gas appears to outrun the stars.** Young stars do not
+   show the outward motion that magnetically supported gas would give them.
 
 These conclusions agree with the literature since the 1990s: Battaner et al. (1992, *Nature*)
 proposed magnetic support; [Sánchez-Salcedo & Reyes-Ruiz 2004](https://arxiv.org/abs/astro-ph/0402022)
@@ -249,6 +268,7 @@ python -m src.required_field                        # Test 2  → results/requir
 python -m src.required_field --regular-ratio 0.39 --output-dir results/required_field_ratio039
 python -m src.photon_mass                           # Test 3  → results/photon_mass/
 python -m src.photon_mass --length-from-size --output-dir results/photon_mass_size_scale
+python -m src.gas_vs_stars                          # Test 4  → results/gas_vs_stars/
 ```
 
 The radio tests need only the files in `sources/`. The original Planck pipeline

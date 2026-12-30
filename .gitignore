@@ -49,3 +49,6 @@ sources/planck/*.fits
 
 # Notas privadas (nunca no git)
 docs/personal/
+
+# Raw downloads for sources/cepheids
+sources/cepheids/raw/

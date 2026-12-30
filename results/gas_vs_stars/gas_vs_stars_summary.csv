@@ -1,0 +1,25 @@
+case,stars,share,error
+baseline,1133,0.1393,0.0433
+radial motion only,1133,0.1488,0.0513
+rotation only,1133,0.1141,0.0572
+ages x 0.5,1133,0.0465,0.0336
+ages x 0.7,1133,0.1070,0.0370
+ages x 0.85,1133,0.1320,0.0420
+ages x 1.2,1133,0.1169,0.0472
+ages x 1.4,1133,0.0795,0.0599
+ages x 1.7,1133,0.0105,0.0697
+ages x 2.0,1133,-0.1006,0.0875
+age scatter 0.1,1133,0.0744,0.0242
+age scatter 0.5,1133,0.2382,0.0744
+falling curve (slope -0.3),1133,0.1117,0.0318
+distances x 0.93,1079,0.1670,0.0455
+distances x 1.07,1190,0.1120,0.0406
+parallax zero point 0.02 mas,1224,0.0585,0.0393
+2MASS only,1133,0.1446,0.0398
+WISE only,987,0.1303,0.0445
+10-13 kpc,632,0.0842,0.0785
+13-19 kpc,501,0.1536,0.0545
+Sun 10 km/s slower,1131,0.0770,0.0499
+injected 0.25 (exact orbits),1133,0.3849,0.0487
+injected 0.50 (exact orbits),1133,0.6098,0.0498
+injected 1.00 (exact orbits),1133,1.0967,0.0502
