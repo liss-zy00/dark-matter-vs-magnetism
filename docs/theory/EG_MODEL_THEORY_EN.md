@@ -568,6 +568,41 @@ the field weakens. In galaxies with a Faraday-rotation regular field,
 
 ---
 
+### 5.10 Photon mass: the Maxwell-Proca pull
+
+With a photon mass \(m\) and reduced Compton length \(\lambda = \hbar/(mc)\), the stress of a field
+tangled on a correlation length \(l\) averages to an isotropic pressure (Ryutov, Budker & Flambaum
+2019, eqs. 16-17 and C13)
+
+\[ P = \tfrac{U}{3}\,(1-\xi^2), \qquad U = B^2/2\mu_0, \qquad \xi = l/\lambda . \]
+
+For \(\xi>1\) it is negative and pulls gas toward the stronger field. The \(r^2\)-weighted inward
+support is \((1-\xi^2)\,r^2\,(dU/dr)/3\), so the ratio that closes the gap is
+
+\[ \xi^2 = 1 + \frac{\int r^2 \rho\, g\, dr}{-\int r^2\,(dU/dr)/3\; dr} . \]
+
+**Vertical limit.** To supply a share \(f\) of the gap with \(U\propto e^{-2r/l_B}\) the pressure must be
+\(|P| = f\rho g\, l_B/2\). It also compresses the layer: between the mid-plane and \(h\) it drops by
+\(|P|(1-e^{-2h/H_B})\), which the gas can balance only up to \(\rho\sigma^2\). Hence
+
+\[ f \le \frac{2\sigma^2}{g\, l_B\,(1-e^{-2h/H_B})} , \]
+
+independent of \(B\), \(l\) and \(m\). The limit ignores the layer's self-gravity (which would lower it) and
+cosmic-ray support (which would raise it), and it assumes isotropic tangling. Ryutov et al.
+(Appendix D) note that a squashed field may have a smaller vertical than in-plane stress.
+
+**Prior work.** The physical argument is not new. Adelberger, Dvali & Gruzinov (hep-ph/0306245, eqs. 14-15)
+write the same averaged pressure and require the interstellar gas to support it, following Yamaguchi
+(1959) and Chibisov (1976); they obtain \(m \lesssim 10^{-26}\) eV for a field coherent over 1 kpc.
+Goldhaber & Nieto (arXiv:0809.1003) list the open assumptions of that bound. Here the balance is
+expressed as a share of the acceleration gap and evaluated galaxy by galaxy.
+
+**Note on the reference case.** Eq. 22 of the arXiv version with the inputs of its eq. 19 gives
+\(\xi^2 \approx 4600\) (\(\xi\approx 68\)), not the quoted \(\sim 500\) (\(\sim 22\)). The published journal version
+was not checked. This code uses the formula, not the quoted number.
+
+---
+
 ## 6. Reading Map
 
 * **Programmer entering the codebase.** Section 3 explains *what

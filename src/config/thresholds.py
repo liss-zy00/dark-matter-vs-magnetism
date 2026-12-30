@@ -30,6 +30,8 @@ class UniversalConstants:
     # Microgauss → Tesla conversion. Exact by definition: ``1 μG = 1·10⁻¹⁰ T``.
     # Centralised so every diagnostic / reporting layer reads the same value.
     TESLA_PER_MICROGAUSS_SI: float
+    # Reduced Planck constant times the speed of light (eV·m): photon mass from Compton length.
+    HBAR_C_EV_M: float
 
 
 def _build_universal_constants() -> UniversalConstants:
@@ -45,6 +47,7 @@ def _build_universal_constants() -> UniversalConstants:
         MU0_SI=mu0_si,
         G_SI=g_si,
         TESLA_PER_MICROGAUSS_SI=float(np.float64(1.0e-10)),
+        HBAR_C_EV_M=float((const.hbar * const.c).to_value(astropy_u.eV * astropy_u.m)),
     )
 
 
@@ -457,6 +460,44 @@ REQUIRED_FIELD: Final[RequiredFieldDefaults] = RequiredFieldDefaults(
     GAS_HALF_THICKNESS_KPC=float(np.float64(1.0)),
     OUTER_DISK_START_FRACTION=float(np.float64(0.5)),
     TURBULENT_DISPERSION_KMS=float(np.float64(10.0)),
+)
+
+
+@dataclass(frozen=True, slots=True)
+class PhotonMassDefaults:
+    """Policy for the photon-mass test (Maxwell-Proca stress of the tangled field)."""
+
+    # Scale height of the magnetic field above the disk. Radio halos: 1.4 kpc at L band (Krause et
+    # al. 2018, arXiv:1712.03780); under equipartition B² falls more slowly than the synchrotron
+    # emission, so the field scale height is (3 + α) ≈ 4 times larger. The upper value is used: a
+    # thicker field squeezes the gas layer less, which favours the hypothesis.
+    FIELD_SCALE_HEIGHT_KPC: float
+    # Correlation lengths of the tangled field for which a mass is quoted; 1-50 pc is the range
+    # of Ryutov, Budker & Flambaum 2019 (l_upper = 0.1 H with H = 0.5 kpc).
+    CORRELATION_LENGTHS_PC: tuple[float, ...]
+    # "Secure" upper limit on the photon mass (solar wind; Ryutov 2007, PDG).
+    SECURE_MASS_LIMIT_EV: float
+    # Monte-Carlo 1-sigma errors, dex: equipartition field (~40 %), stellar mass-to-light,
+    # gas-layer thickness. Distance and inclination errors come from the SPARC catalogue.
+    FIELD_ERROR_DEX: float
+    MASS_TO_LIGHT_ERROR_DEX: float
+    THICKNESS_ERROR_DEX: float
+    MC_DRAWS: int
+    MC_SEED: int
+    # A common value "works" for a galaxy when it supplies the gap within this factor.
+    AGREEMENT_FACTOR: float
+
+
+PHOTON_MASS: Final[PhotonMassDefaults] = PhotonMassDefaults(
+    FIELD_SCALE_HEIGHT_KPC=5.6,
+    CORRELATION_LENGTHS_PC=(1.0, 10.0, 50.0),
+    SECURE_MASS_LIMIT_EV=1.0e-18,
+    FIELD_ERROR_DEX=0.15,
+    MASS_TO_LIGHT_ERROR_DEX=0.10,
+    THICKNESS_ERROR_DEX=0.20,
+    MC_DRAWS=2000,
+    MC_SEED=20261230,
+    AGREEMENT_FACTOR=2.0,
 )
 
 

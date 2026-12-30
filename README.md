@@ -104,6 +104,26 @@ Code: [`src/physics/required_field.py`](src/physics/required_field.py),
 [`src/pipeline/required_field_runner.py`](src/pipeline/required_field_runner.py). Derivations:
 theory §3.6 and §5.9.
 
+### 3.4 Test 3 — a photon with mass
+
+If the photon had a tiny mass, Maxwell's equations would become the Maxwell-Proca equations and the
+tangled field could pull gas **inward**
+([Ryutov, Budker & Flambaum 2019](https://arxiv.org/abs/1708.09514)). Its pressure becomes
+
+```
+P = (U/3)(1 − ξ²) ,      ξ = l / λ ,      λ = ħ/(m c)
+```
+
+with *l* the correlation length of the tangled field. Two questions are asked in the outer disk:
+
+- **Which ξ closes the gap, and is it the same everywhere?** The photon mass is a constant of nature,
+  so differences in ξ between galaxies must come from *l*.
+- **Can the gas layer survive it?** The same pull squeezes the disk vertically. Gas turbulence can
+  resist at most `ρσ²`, which limits the share of the gap whatever the photon mass is.
+
+Code: [`src/physics/photon_mass.py`](src/physics/photon_mass.py),
+[`src/pipeline/photon_mass_runner.py`](src/pipeline/photon_mass_runner.py). Derivation: theory §5.10.
+
 ## 4. Results
 
 ### 4.1 Measured fields
@@ -148,6 +168,26 @@ Full tables per galaxy: [`results/required_field/required_field_report.md`](resu
 [`results/required_field_ratio039/required_field_report.md`](results/required_field_ratio039/required_field_report.md),
 [`results/resolved_field/resolved_field_report.md`](results/resolved_field/resolved_field_report.md).
 
+### 4.4 Test 3 — photon mass (171 galaxies)
+
+| Quantity | Field scale as measured | Field scale set by galaxy size |
+|---|---:|---:|
+| ξ needed to close the gap, median (p16–p84) | 6.1 (3.3–9.9) | 4.9 (2.3–8.9) |
+| Scatter between galaxies beyond the errors | 0.22 dex | 0.26 dex |
+| Galaxies where the median ξ matches the gap within a factor 2 | 46 % | 39 % |
+| **Largest share of the gap before the gas layer collapses**, median | **3.1 %** | **5.1 %** |
+
+For *l* = 1–50 pc the required mass would be about 10⁻²⁴–10⁻²³ eV, far below the secure limit of
+10⁻¹⁸ eV, so that limit does not exclude it. It is above the stronger galactic bound of
+~10⁻²⁷–10⁻²⁶ eV (Yamaguchi 1959; Chibisov 1976; [Adelberger, Dvali & Gruzinov](https://arxiv.org/abs/hep-ph/0306245)),
+which [Goldhaber & Nieto](https://arxiv.org/abs/0809.1003) regard as not established. That bound already
+rests on the argument used here: the gas must hold up against the negative pressure. Ryutov et al.
+also note that the pull could make the disk too thin. What this test adds is the number for each
+SPARC galaxy, as a share of its gap. The vertical squeeze is the stronger objection. It
+assumes isotropic tangling, as the model does; a field with a much smaller vertical stress would
+evade it. Reports: [`results/photon_mass/photon_mass_report.md`](results/photon_mass/photon_mass_report.md),
+[`results/photon_mass_size_scale/photon_mass_report.md`](results/photon_mass_size_scale/photon_mass_report.md).
+
 ## 5. Conclusions
 
 1. **Magnetic fields explain about 0–1 % of the dark-matter gap.** Only the regular field can pull
@@ -164,6 +204,9 @@ Full tables per galaxy: [`results/required_field/required_field_report.md`](resu
    take ~10 µG. Rotation-measure
    grids of background radio sources behind nearby disks (LOFAR, SKA) can close this question.
    The code here only needs the new numbers.
+6. **A photon mass does not rescue the idea in its simple form.** The pull strong enough to close the
+   gap would flatten the gas disk: typically only 3–5 % of the gap is allowed. No single ξ fits all
+   galaxies either, although an *l* that differs between galaxies could absorb that.
 
 These conclusions agree with the literature since the 1990s: Battaner et al. (1992, *Nature*)
 proposed magnetic support; [Sánchez-Salcedo & Reyes-Ruiz 2004](https://arxiv.org/abs/astro-ph/0402022)
@@ -204,6 +247,8 @@ python -m pytest tests -q
 python -m src.resolved_field                        # Test 1  → results/resolved_field/
 python -m src.required_field                        # Test 2  → results/required_field/
 python -m src.required_field --regular-ratio 0.39 --output-dir results/required_field_ratio039
+python -m src.photon_mass                           # Test 3  → results/photon_mass/
+python -m src.photon_mass --length-from-size --output-dir results/photon_mass_size_scale
 ```
 
 The radio tests need only the files in `sources/`. The original Planck pipeline
@@ -214,9 +259,9 @@ Windows, so use Linux, macOS or Docker there. Its operator guide is
 ## 8. Repository layout
 
 ```
-src/physics/       force balance, gas density, resolved and required field
+src/physics/       force balance, gas density, resolved and required field, photon mass
 src/providers/     SPARC, NED, Planck, radio-field and distance readers
-src/pipeline/      runners for the Planck pipeline and the two radio tests
+src/pipeline/      runners for the Planck pipeline and the three radio-field tests
 sources/           input data with provenance READMEs
 results/           outputs (see §6 for which are current)
 docs/theory/       the model and its limits (EG_MODEL_THEORY_EN.md)
