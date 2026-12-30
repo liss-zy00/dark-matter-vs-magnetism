@@ -105,8 +105,8 @@ def _coverage(outward: np.ndarray, gap: np.ndarray) -> float:
     """
     Signed edge coverage over the outer ``EDGE_FRACTION`` of usable shells (sorted by radius).
 
-    Medians, not means: the spherical-shell inversion of V_gas (theory §5.2) gives a near-zero
-    ρ_gas on shells where the enclosed gas mass barely grows, and one such shell can inflate a_B
+    Medians, not means: the disk inversion of V_gas can give a near-zero ρ_gas on a shell where
+    the gas curve is noisy, and one such shell can inflate a_B
     by orders of magnitude. A gap whose edge median is not positive has no deficit to cover; the
     ratio is then NaN and the galaxy is flagged ``fail_no_positive_gap``.
     """
@@ -296,7 +296,7 @@ def build_report(rows: list[dict[str, Any]]) -> str:
         "published total-field profiles in `sources/radio_synchrotron/b_field_profiles.csv`.",
         "",
         "**Coverage is signed**: `(-med(a_B)_edge) / med(gap)_edge` over the outer 20% of usable",
-        "shells, with `a_B` outward-positive (medians: one shell with a near-zero shell-inverted",
+        "shells, with `a_B` outward-positive (medians: one shell with a near-zero inverted",
         "gas density cannot drive the result).",
         "`+1` closes the gap, `0` adds nothing, negative means the magnetic force pushes gas",
         "outward and makes the gap larger. Three geometries bracket the field:",

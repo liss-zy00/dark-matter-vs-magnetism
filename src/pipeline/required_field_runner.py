@@ -171,7 +171,7 @@ def evaluate_galaxy(
             "outer_disk_start_kpc": float(r_kpc[min(outer_start, r_kpc.size - 1)]),
             "gap_outer_median_m_s2": _outer_median(gap),
             "gas_fraction_of_v_bar_sq_outer": _outer_median(
-                df["gas_velocity_kms"].to_numpy(dtype=float) ** 2
+                v_gas * np.abs(v_gas)  # negative where the gas pulls outward
                 / np.maximum(df["baryonic_velocity_kms"].to_numpy(dtype=float) ** 2, 1e-30)
             ),
         }
